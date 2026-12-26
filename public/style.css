@@ -41,3 +41,12 @@ body.mobile-mode{touch-action:none}body.mobile-mode .controls{display:none}body.
 /* NPC shop, stats and quest controls */
 .shop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.shop-list button,[data-action]{border:1px solid #ffffff30;border-radius:10px;padding:10px;background:#23374b;color:#fff;font-weight:700;cursor:pointer}.shop-list button:hover,[data-action]:hover{background:#315875}.action-card{display:flex;flex-wrap:wrap;gap:7px}.action-card button{flex:1 1 42%;min-width:100px}.mini-stats{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:5px}.mini-stats b{color:#ffe6a6;text-align:right}.skill-row{display:flex;gap:5px;flex-wrap:wrap}.skill-row span{padding:4px 7px;border-radius:7px;background:#174b64;color:#fff;font-size:12px}.skill-row span.locked{opacity:.4;filter:grayscale(1)}.stat-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0;padding:8px;background:#ffffff10;border-radius:9px}.stat-row button{padding:5px 12px;border-radius:8px;background:#267b66;color:white;border:0}.modal-box hr{border-color:#ffffff25;margin:14px 0}
 @media(max-width:700px){.shop-list{grid-template-columns:1fr}.action-card button{flex:1 1 45%}}
+
+/* Khi con tro dang nhap chat, khong nhan cham dieu khien game; cham vao o chat van hoat dong. */
+body.chat-typing #world canvas,body.chat-typing .mobile-controls{pointer-events:none!important}
+body.chat-typing .mobile-controls{opacity:.35}
+
+/* Kho đồ và giao diện chỉ số */
+#inventoryBtn{border-color:#d4b66b;background:linear-gradient(135deg,#4d3d1b,#173d52)}
+.modal-box .shop-list button:disabled{opacity:.55;cursor:default;border-color:#ffd36c}
+.modal-box .stat-row b{color:#ffe6a6}
