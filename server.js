@@ -29,7 +29,7 @@ app.post("/api/register", async (req, res) => {
   if (password.length < 4) return res.status(400).json({ error: "Mật khẩu cần ít nhất 4 ký tự." });
   const key = username.toLowerCase();
   if (users[key]) return res.status(409).json({ error: "Tên tài khoản đã tồn tại." });
-  users[key] = { username, password: await bcrypt.hash(password, 10), level: 1, beli: 0, fruit: null, codes: [], x: 180, y: 220 };
+  users[key] = { username, password: await bcrypt.hash(password, 10), level: 1, beli: 0, fruit: null, codes: [], stats: {melee:0,defense:0,sword:0,fruit:0}, race: null, fightingStyle: null, sword: null, abilities: [], quests: {}, x: 180, y: 220 };
   saveUsers(users);
   res.json({ ok: true, username });
 });
@@ -48,10 +48,16 @@ app.post("/api/save", (req, res) => {
   const { username, level, beli, fruit, codes, x, y } = req.body || {};
   const user = users[String(username || "").toLowerCase()];
   if (!user) return res.status(401).json({ error: "Tài khoản không hợp lệ." });
-  user.level = Math.max(1, Math.min(20, Number(level) || 1));
+  user.level = Math.max(1, Math.min(50, Number(level) || 1));
   user.beli = Math.max(0, Number(beli) || 0);
-  user.fruit = ["Lửa", "Nước", "Cây", "Đất"].includes(fruit) ? fruit : null;
-  user.codes = Array.isArray(codes) ? codes.slice(0, 20) : [];
+  user.fruit = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Buddha", "Ánh Sáng", "T-Rex", "Rồng"].includes(fruit) ? fruit : null;
+  user.codes = Array.isArray(codes) ? [...new Set(codes)].slice(0, 50) : [];
+  user.stats = req.body.stats && typeof req.body.stats === "object" ? req.body.stats : (user.stats || {melee:0,defense:0,sword:0,fruit:0});
+  user.race = typeof req.body.race === "string" ? req.body.race.slice(0,30) : (user.race || null);
+  user.fightingStyle = typeof req.body.fightingStyle === "string" ? req.body.fightingStyle.slice(0,40) : (user.fightingStyle || null);
+  user.sword = typeof req.body.sword === "string" ? req.body.sword.slice(0,40) : (user.sword || null);
+  user.abilities = Array.isArray(req.body.abilities) ? req.body.abilities.slice(0,30) : (user.abilities || []);
+  user.quests = req.body.quests && typeof req.body.quests === "object" ? req.body.quests : (user.quests || {});
   user.x = Number(x) || 180; user.y = Number(y) || 220;
   saveUsers(users);
   res.json({ ok: true });
@@ -74,7 +80,7 @@ io.on("connection", socket => {
     if (!p) return;
     p.x = Math.max(24, Math.min(976, Number(data.x) || p.x));
     p.y = Math.max(24, Math.min(576, Number(data.y) || p.y));
-    p.island = data.island === "treasure" ? "treasure" : "beginner";
+    p.island = ["beginner","treasure","candy","dragon"].includes(data.island) ? data.island : "beginner";
     p.direction = data.direction || "down";
     socket.broadcast.emit("player-moved", p);
   });

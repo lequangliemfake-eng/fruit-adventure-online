@@ -31,9 +31,9 @@ Khi mở game, chọn Máy tính hoặc Điện thoại. Lựa chọn này bật
 ## Nội dung
 - Đăng ký, đăng nhập; lưu level, Beli, trái và code đã dùng.
 - Góc nhìn 3D thứ ba, camera theo sau nhân vật.
-- Đảo Tân Thủ và Đảo Kho Báu mở ở Level 11.
-- Level tối đa 20, quái Slime, quái Đá Quỷ và Boss Kho Báu.
-- Bốn trái: Lửa, Nước, Cây, Đất.
+- 4 khu vực: Đảo Tân Thủ, Đảo Kho Báu, Đảo Bánh Ngọt và Đảo Rồng; có thể đổi đảo không khóa Level.
+- Level tối đa 50, quái Slime, quái Đá Quỷ và Boss Kho Báu.
+- 9 trái: Lửa, Nước, Cây, Đất, Nhựa, Buddha, Ánh Sáng, T-Rex và Rồng; có Random trái theo tỷ lệ đã định.
 - Kiếm Tân Thủ, thư viện hướng dẫn, chat, người chơi online.
 - `/code thành clo` và `/code upde 1`: mỗi code +3.000 Beli, mỗi tài khoản một lần.
 
@@ -43,8 +43,5 @@ Three.js được tải từ jsDelivr CDN nên trình duyệt cần kết nối 
 Đây là bản MVP; trước khi mở cộng đồng lớn nên bổ sung xác thực phiên, giới hạn tốc độ, lưu trữ DB và xác thực giao dịch phía server.
 
 
-## Bản nâng cấp đồ họa và thuyền
-- Bản đồ hai đảo được mở rộng, thêm cây, đá, làng và bờ biển.
-- Nhân vật có giáp vai, áo choàng, tóc, kiếm phát sáng.
-- Quái và boss có sừng, gai giáp và chi tiết nổi bật hơn.
-- Cầu cảng và NPC bán thuyền: đến cầu cảng ở phía nam đảo, nhấn E để mua thuyền giá 1.500 Beli; nhấn E lần nữa để lên/xuống thuyền. Khi lái thuyền, dùng WASD.
+## Lưu ý bản cập nhật
+Bản này mở rộng Level thường lên 50, thêm 4 khu vực có thể chuyển tự do, bổ sung danh sách 9 trái và Random trái, thêm code chính thức 300.000 Beli, và mở rộng trường dữ liệu nhân vật được lưu. Đây vẫn là bản nâng cấp từng phần; các hệ thống PvP, voice chat, nhiệm vụ chuyên biệt, võ/tộc/kiếm và xác thực Admin phía máy chủ chưa hoàn tất.
