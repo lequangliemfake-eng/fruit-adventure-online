@@ -50,3 +50,11 @@ Trên Render Web Service, đặt biến môi trường `DATABASE_URL` bằng Neo
 - `/e chỉ số tên canchien|phongthu|kiem|traiaquy số`
 
 AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn tại. Đăng ký tài khoản `(ADMIN) Tân Phát`, sau đó dùng AdminDZ chạy `/e admin (ADMIN) Tân Phát` để cấp quyền. Nếu tài khoản đã tồn tại khi server khởi động, server cũng tự xác nhận quyền Admin cho đúng tài khoản đó. Có thể đặt `ADMIN_PASSWORD` trên Render cho tài khoản bootstrap `Admin`.
+
+## Bản nâng cấp NPC, đảo rộng, chat và mic
+
+- Cả 8 đảo đều có NPC; các đảo Mây, Núi Lửa và Bí Ẩn được bổ sung NPC riêng.
+- Mở rộng mặt đất và bờ biển, thêm quái rải quanh đảo; cầu cảng được chuyển ra bờ mới.
+- Khi nhập chat, phím Space được gõ dấu cách bình thường, không kích hoạt nhảy/đánh.
+- Trên điện thoại có nút **Màn hình rộng** để mở toàn màn hình và yêu cầu xoay ngang nếu thiết bị hỗ trợ.
+- Voice dùng WebRTC, yêu cầu trang HTTPS (Render) hoặc localhost và quyền Microphone của trình duyệt. Nếu mạng của người chơi chặn kết nối ngang hàng/NAT, cần cấu hình TURN server riêng; STUN không đảm bảo hoạt động trên mọi mạng.

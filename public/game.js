@@ -77,11 +77,11 @@ function buildIsland(){
  const farIslands=[[-145,-95,13,"#d9bd79"],[155,-125,17,"#8bcbdc"],[-185,75,15,"#a85c42"],[115,185,19,"#c4d6e9"],[225,35,12,"#65558c"],[-65,220,16,"#e6a6c7"]];
  farIslands.forEach(([fx,fz,r,col],idx)=>{const land=new THREE.Mesh(new THREE.CylinderGeometry(r*.9,r*1.15,5,32),mat(col));land.position.set(fx,-1.1,fz);worldGroup.add(land);const rim=new THREE.Mesh(new THREE.CylinderGeometry(r*1.05,r*1.2,.8,32),mats.sand);rim.position.set(fx,-2.8,fz);worldGroup.add(rim);for(let t=0;t<3;t++){const a=t*Math.PI*2/3+idx;const tx=fx+Math.cos(a)*r*.42,tz=fz+Math.sin(a)*r*.42;const trunk=box(worldGroup,.7,4,.7,mats.wood,tx,1.3,tz);sphere(worldGroup,2.3,mats.leaf,tx,3.9,tz,1,1.15,1);}});
  const groundMat=mat(islandData.color);
- const ground=new THREE.Mesh(new THREE.CylinderGeometry(38,42,2.5,96),groundMat);ground.position.y=-1.3;ground.receiveShadow=true;worldGroup.add(ground);
- const shore=new THREE.Mesh(new THREE.CylinderGeometry(42,48,2,96),mats.water);shore.position.y=-2.35;worldGroup.add(shore);
+ const ground=new THREE.Mesh(new THREE.CylinderGeometry(58,64,2.5,96),groundMat);ground.position.y=-1.3;ground.receiveShadow=true;worldGroup.add(ground);
+ const shore=new THREE.Mesh(new THREE.CylinderGeometry(64,70,2,96),mats.water);shore.position.y=-2.35;worldGroup.add(shore);
  // sandy paths and a small village
  const path=new THREE.Mesh(new THREE.CylinderGeometry(8,8,.16,40),mat(island==="beginner"?"#c9b17a":"#9e8857"));path.scale.set(1,.1,1);path.position.set(0,-.22,-1);worldGroup.add(path);
- for(let i=0;i<18;i++){const a=i*Math.PI*2/18;const x=Math.cos(a)* (islandIndex%2?29:27),z=Math.sin(a)*(islandIndex%2?29:27);makeTree(x,z,islandIndex===2||islandIndex===3)}
+ for(let i=0;i<18;i++){const a=i*Math.PI*2/18;const x=Math.cos(a)* (islandIndex%2?47:45),z=Math.sin(a)*(islandIndex%2?47:45);makeTree(x,z,islandIndex===2||islandIndex===3)}
  for(let i=0;i<8;i++){const x=-13+(i%4)*9,z=-10-Math.floor(i/4)*10;
   if(i===0){const hut= new THREE.Group();hut.position.set(x,0,z);const hm=mat("#b8794a"),door=mat("#4a2c1b");box(hut,5,.25,5,hm,0,.05,0);box(hut,5,3,.3,hm,0,1.55,-2.35);box(hut,.3,3,5,hm,-2.35,1.55,0);box(hut,.3,3,5,hm,2.35,1.55,0);box(hut,1.65,3,.3,hm,-1.68,1.55,2.35);box(hut,1.65,3,.3,hm,1.68,1.55,2.35);box(hut,1.25,2.35,.12,door,0,1.2,2.48);const roof=new THREE.Mesh(new THREE.ConeGeometry(4,2.2,4),mat("#a74737"));roof.position.set(0,4.1,0);roof.rotation.y=Math.PI/4;hut.add(roof);box(hut,1.2,.15,.12,mats.gold,0,2.2,2.56);worldGroup.add(hut);
   }else{box(worldGroup,3,2.5,3,mat(islandIndex%2===0?"#b8794a":"#77716a"),x,1,z);const roof=new THREE.Mesh(new THREE.ConeGeometry(2.5,1.7,4),mat(islandIndex%2===0?"#a74737":"#57443c"));roof.position.set(x,3,z);roof.rotation.y=Math.PI/4;worldGroup.add(roof)}
@@ -90,8 +90,8 @@ function buildIsland(){
  const cx=island==="beginner"?8:0,cz=island==="beginner"?5:-9;
  box(worldGroup,1.8,1.1,1.2,mats.wood,cx,.55,cz);box(worldGroup,1.85,.18,1.25,mats.gold,cx,1.18,cz);box(worldGroup,.18,.5,.18,mats.gold,cx,1.25,cz);
  // rocks
- for(let i=0;i<18;i++){const a=i*2.4;const r=32;const rock=sphere(worldGroup,1,mats.stone,Math.cos(a)*r,.1,Math.sin(a)*r,1.3,.8,1);rock.rotation.z=.3}
- const mobName=islandIndex===0?"Slime":islandIndex===3?"Đau Tay":`Quái ${islandData.name}`;addEnemy(-10,2,mobName);addEnemy(12,-12,mobName);addEnemy(-19,-15,mobName);addEnemy(20,15,mobName);addEnemy(4,22,mobName);
+ for(let i=0;i<18;i++){const a=i*2.4;const r=54;const rock=sphere(worldGroup,1,mats.stone,Math.cos(a)*r,.1,Math.sin(a)*r,1.3,.8,1);rock.rotation.z=.3}
+ const mobName=islandIndex===0?"Slime":islandIndex===3?"Đau Tay":`Quái ${islandData.name}`;addEnemy(-18,8,mobName);addEnemy(18,-16,mobName);addEnemy(-30,-22,mobName);addEnemy(30,18,mobName);addEnemy(5,34,mobName);addEnemy(-42,0,mobName);addEnemy(42,-4,mobName);addEnemy(0,-42,mobName);
  // NPC nhiệm vụ có mô hình 3D, tên nổi và chuyển động tuần tra nhẹ
  // NPC theo nhiệm vụ đã chốt, mỗi người có vị trí và tương tác riêng.
  if(islandIndex===0){addNPC(-5,7,"Độ",islandIndex);addNPC(7,7,"Real Madrid",islandIndex);addNPC(17,4,"Vũ Đình Trọng Thắng",islandIndex);addNPC(-17,-5,"Thợ Rèn",islandIndex);
@@ -100,21 +100,24 @@ function buildIsland(){
  if(islandIndex===1){addNPC(-5,7,"Quân Bịp",islandIndex);addNPC(7,-5,"Bạn Của Tương Lai",islandIndex);}
  if(islandIndex===2)addNPC(-5,7,"Minh Anh",islandIndex);
  if(islandIndex===3){addNPC(-5,7,"Diệp",islandIndex);addNPC(8,6,"Tân Phát",islandIndex);}
- if(islandIndex===4)addNPC(-5,7,"Vũ Đình Trọng Thắng",islandIndex);
+ if(islandIndex===4){addNPC(-5,7,"Vũ Đình Trọng Thắng",islandIndex);addNPC(17,-13,"Người Gác Băng",islandIndex);}
+ if(islandIndex===5){addNPC(-8,9,"Người Gác Mây",islandIndex);addNPC(18,-12,"Thợ Săn Trên Mây",islandIndex);}
+ if(islandIndex===6){addNPC(-8,9,"Người Gác Núi Lửa",islandIndex);addNPC(18,-12,"Thợ Rèn Dung Nham",islandIndex);}
+ if(islandIndex===7){addNPC(-8,9,"Nhà Thám Hiểm Bí Ẩn",islandIndex);addNPC(18,-12,"Người Giữ Kho Báu",islandIndex);}
  // Cầu cảng và cửa hàng thuyền ở bờ biển phía nam
- const dock=new THREE.Group();dock.position.set(0,-.05,29);dock.rotation.x=-.025;
+ const dock=new THREE.Group();dock.position.set(0,-.05,49);dock.rotation.x=-.025;
  for(let i=0;i<7;i++)box(dock,2.2,.28,2.2,mats.wood,0,0,i*1.7);
  for(const x of [-1.05,1.05])for(let z of [0,5,10])box(dock,.25,1.6,.25,mats.wood,x,-.5,z);
  const sign=box(dock,3.2,1.3,.18,mats.wood,0,2.1,1.5);sign.rotation.x=-.12;
  box(dock,2.7,.16,.08,mats.gold,0,2.1,1.38);
  worldGroup.add(dock);
  // NPC bán thuyền
- const merchant=new THREE.Group();merchant.position.set(0,0,27);
+ const merchant=new THREE.Group();merchant.position.set(0,0,47);
  sphere(merchant,.43,mats.skin,0,1.9,0);box(merchant,.8,1,.5,mat("#d18a32"),0,1,0);
  box(merchant,.95,.18,.65,mats.gold,0,1.45,0);box(merchant,.12,.9,.12,mats.dark,-.48,1,0);
  sphere(merchant,.65,mat("#563a27"),0,2.45,0,1,.25,1);
  worldGroup.add(merchant);
- boatShopPosition.set(0,0,27);
+ boatShopPosition.set(0,0,47);
  if(!boatGroup){boatGroup=new THREE.Group();const hull=box(boatGroup,2.4,.65,5.2,mat("#79421f"),0,.15,0);hull.rotation.x=.03;
  box(boatGroup,.18,3.6,.18,mat("#55351f"),0,2,0);const sail=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.7),mat("#f5e8c8",.7));sail.position.set(0,2.25,.1);boatGroup.add(sail);box(boatGroup,2.5,.12,.2,mats.gold,0,.55,0);boatGroup.visible=false;scene.add(boatGroup);}
  if(islandIndex>0)addEnemy(0,20,`BOSS ${islandData.name.toUpperCase()}`,true);
@@ -175,7 +178,7 @@ function attack(){if(!hero||attackTimer>0)return;attackTimer=.42;const target=en
 function jump(){if(flyEnabled||fruitFlight||sailing)return;const now=performance.now();spaceTaps=spaceTaps.filter(t=>now-t<900);spaceTaps.push(now);if(spaceTaps.length>=3){jumpVelocity=abilities.highJump?20:15;spaceTaps=[];toast("NHẢY CAO!")}else if(grounded){jumpVelocity=abilities.highJump?14:8.5;grounded=false}}
 function dash(){if(!hero||dashCooldown>0||energy<18||dashCharges>=3){toast("Đã lướt 3 lần hoặc thiếu năng lượng. Chờ hồi nhé!");return}let forward=0,side=0;if(keys.KeyW||keys.ArrowUp)forward++;if(keys.KeyS||keys.ArrowDown)forward--;if(keys.KeyA||keys.ArrowLeft)side--;if(keys.KeyD||keys.ArrowRight)side++;const v=(forward||side)?new THREE.Vector3(side,0,-forward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw):new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));dashVector.copy(v);dashTime=.22;dashCooldown=.7;energy-=18;dashCharges++;toast(`LƯỚT ${dashCharges}/3`);updateUI()}
 function animate(){const dt=Math.min(clock.getDelta(),.05);if(attackTimer>0)attackTimer-=dt;if(enemyAttackCooldown>0)enemyAttackCooldown-=dt;if(skillCooldown>0)skillCooldown-=dt;if(dashCooldown>0)dashCooldown=Math.max(0,dashCooldown-dt);energy=Math.min(maxEnergy,energy+dt*5);if(energy>=90)dashCharges=0;if(hero.position.y>=-1.5)hp=Math.min(maxHP,hp+dt*.8);if(hero.position.y< -1.5){underwaterTimer+=dt;if(underwaterTimer>=1){underwaterTimer-=1;if(fruit==="Nước"||fruit==="Cây")hp=Math.min(maxHP,hp+1);else hp=Math.max(0,hp-5);updateUI();if(hp<=0){hero.position.set(0,0,0);hp=maxHP;toast("Bạn đã hồi sinh sau khi chìm dưới biển!")}}}else underwaterTimer=0;if(fruitPickup){fruitPickup.rotation.y+=dt*.8;fruitPickup.position.y=.9+Math.sin(clock.elapsedTime*2)*.18;if(hero.position.distanceTo(fruitPickup.position)<2.5){const found=fruitPickup.userData.name;if(!fruitInventory.includes(found))fruitInventory.push(found);fruit=found;fruitMastery=fruitMastery||0;scene.remove(fruitPickup);fruitPickup=null;toast(`Nhặt được trái ngẫu nhiên ${fruitIcons[found]} ${found}!`);updateUI();save();setTimeout(()=>{if(scene&&!fruitPickup)spawnRandomFruit()},60000)}}let forward=0,side=0;if(keys.KeyW||keys.ArrowUp)forward++;if(keys.KeyS||keys.ArrowDown)forward--;if(keys.KeyA||keys.ArrowLeft)side--;if(keys.KeyD||keys.ArrowRight)side++;const running=keys.ShiftLeft||keys.ShiftRight,speed=sailing?13:(running?9:5.5);if(flyEnabled||fruitFlight){if(keys.Space)hero.position.y=Math.min(18,hero.position.y+9*dt);if(keys.ControlLeft||keys.ControlRight)hero.position.y=Math.max(0,hero.position.y-9*dt)}else {if(!sailing){hero.position.y+=jumpVelocity*dt;jumpVelocity-=25*dt;if(hero.position.y<=0){hero.position.y=0;jumpVelocity=0;grounded=true}}else{hero.position.y=(keys.ControlLeft||keys.ControlRight)?-2.5:THREE.MathUtils.lerp(hero.position.y,0,.15);grounded=true}}if(dashTime>0&&!sailing){hero.position.addScaledVector(dashVector,24*dt);dashTime=Math.max(0,dashTime-dt)}if(fruitFlight){energy=Math.max(0,energy-dt*7);if(energy<=0){fruitFlight=false;toast("Hết năng lượng, đã dừng bay bằng trái!")}}
- if(forward||side){const v=new THREE.Vector3(side,0,-forward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);hero.position.addScaledVector(v,speed*dt);hero.position.x=THREE.MathUtils.clamp(hero.position.x,-260,260);hero.position.z=THREE.MathUtils.clamp(hero.position.z,-260,260);hero.rotation.y=Math.atan2(v.x,v.z);if((sailing||fruitFlight)&&(Math.abs(hero.position.x)>62||Math.abs(hero.position.z)>62)){travelToIsland(hero.position.x+hero.position.z>=0?1:-1)}
+ if(forward||side){const v=new THREE.Vector3(side,0,-forward).normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);hero.position.addScaledVector(v,speed*dt);hero.position.x=THREE.MathUtils.clamp(hero.position.x,-260,260);hero.position.z=THREE.MathUtils.clamp(hero.position.z,-260,260);hero.rotation.y=Math.atan2(v.x,v.z);if((sailing||fruitFlight)&&(Math.abs(hero.position.x)>72||Math.abs(hero.position.z)>72)){travelToIsland(hero.position.x+hero.position.z>=0?1:-1)}
  if(socket&&moveTimer<=0){socket.emit("move",{x:hero.position.x*10,y:hero.position.z*10,island});moveTimer=.09}}moveTimer-=dt;
  if(boatGroup){boatGroup.visible=sailing; if(sailing){boatGroup.position.copy(hero.position);boatGroup.position.y=-.15;boatGroup.rotation.y=hero.rotation.y;}}
  const offset=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)+.12,Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(9);const target=hero.position.clone().add(new THREE.Vector3(0,1.2,0));camera.position.lerp(target.clone().add(offset),1-Math.pow(.001,dt));camera.lookAt(target);
@@ -183,7 +186,14 @@ function animate(){const dt=Math.min(clock.getDelta(),.05);if(attackTimer>0)atta
  enemyObjects.forEach((e,i)=>{if(e.userData.alive){e.position.y=Math.sin(clock.elapsedTime*2+i)*.12;e.lookAt(hero.position.x,e.position.y,hero.position.z);if(e.position.distanceTo(hero.position)<2.5&&enemyAttackCooldown<=0){hp=Math.max(0,hp-Math.max(1,8-Math.floor((stats["Phòng thủ"]||0)/10)));enemyAttackCooldown=.9;updateUI();if(hp<=0){hp=maxHP;hero.position.set(0,0,0);toast("Bạn bị quái hạ và đã hồi sinh!")}}}});
  const moving=!!(forward||side||sailing);if(hero&&hero.userData.leftLeg){walkPhase+=dt*(moving?10:2);const swing=moving?Math.sin(walkPhase)*.48:0;hero.userData.leftLeg.rotation.x=swing;hero.userData.rightLeg.rotation.x=-swing;hero.userData.leftArm.rotation.x=-swing*.65;hero.userData.rightArm.rotation.x=swing*.65}
  npcObjects.forEach(n=>{const t=clock.elapsedTime+n.userData.phase;n.position.x=n.userData.baseX+Math.sin(t*.55)*1.15;n.position.z=n.userData.baseZ+Math.cos(t*.42)*.8;n.position.y=.06+Math.abs(Math.sin(t*2))*.07;n.rotation.y=Math.sin(t*.55)*.55;if(n.userData.leftLeg){const step=Math.sin(t*3)*.22;n.userData.leftLeg.rotation.x=step;n.userData.rightLeg.rotation.x=-step;n.userData.leftArm.rotation.x=-step*.6;n.userData.rightArm.rotation.x=step*.6}if(n.userData.label){const v=n.position.clone().add(new THREE.Vector3(0,3.5,0)).project(camera);n.userData.label.style.left=((v.x*.5+.5)*innerWidth)+"px";n.userData.label.style.top=((-v.y*.5+.5)*innerHeight)+"px";n.userData.label.style.transform="translate(-50%,-100%)"}});renderer.render(scene,camera)}
-window.addEventListener("keydown",e=>{if(e.code==="KeyG"&&!e.repeat){if(!fruit){toast("Bạn cần trang bị trái ác quỷ để bay!")}else if(energy<20){toast("Không đủ năng lượng để bay!")}else{fruitFlight=!fruitFlight;sailing=false;toast(fruitFlight?"Đã kích hoạt di chuyển bằng trái! WASD để bay, Space lên, Ctrl xuống.":"Đã dừng di chuyển bằng trái.")}}if(e.code==="Space"){e.preventDefault();if(!e.repeat){if(flyEnabled||fruitFlight)keys.Space=true;else jump()}}else keys[e.code]=true;if(e.code==="KeyQ"&&!e.repeat)dash();if(e.code==="KeyE")interact();if(["KeyZ","KeyX","KeyC","KeyV","KeyF"].includes(e.code))useFruitSkill(e.code)});window.addEventListener("keyup",e=>keys[e.code]=false);
+window.addEventListener("keydown",e=>{
+ const target=e.target;const typing=target&&(target.matches("input,textarea,select")||target.isContentEditable);
+ if(typing)return;
+ if(e.code==="KeyG"&&!e.repeat){if(!fruit){toast("Bạn cần trang bị trái ác quỷ để bay!")}else if(energy<20){toast("Không đủ năng lượng để bay!")}else{fruitFlight=!fruitFlight;sailing=false;toast(fruitFlight?"Đã kích hoạt di chuyển bằng trái! WASD để bay, Space lên, Ctrl xuống.":"Đã dừng di chuyển bằng trái.")}}
+ if(e.code==="Space"){e.preventDefault();if(!e.repeat){if(flyEnabled||fruitFlight)keys.Space=true;else jump()}}else keys[e.code]=true;
+ if(e.code==="KeyQ"&&!e.repeat)dash();if(e.code==="KeyE"&&!e.repeat)interact();if(["KeyZ","KeyX","KeyC","KeyV","KeyF"].includes(e.code)&&!e.repeat)useFruitSkill(e.code)
+});
+window.addEventListener("keyup",e=>{const target=e.target;if(target&&(target.matches("input,textarea,select")||target.isContentEditable))return;keys[e.code]=false});
 const fruitPrices={"Lửa":3000,"Nước":2999,"Cây":8000,"Đất":10000,"Nhựa":1,"Ánh Sáng":750000,"Buddha":1200000,"T-Rex":2000000,"Rồng":15000000};
 const fruitRollNames=["Lửa","Nước","Cây","Đất","Nhựa","Buddha","Ánh Sáng","Rồng"];
 function npcDialog(name){
@@ -197,6 +207,7 @@ function npcDialog(name){
  if(name==="Real Madrid")return showModal(`<h2>⚽ Real Madrid – Kỹ năng đặc biệt</h2><p>Nhảy cao: 1.000 Beli · Vũ trang: 3.000 Beli · Dịch chuyển một lần: 6.000 Beli.</p><div class="shop-list"><button data-action="ability" data-ability="highJump" data-price="1000">${abilities.highJump?"Đã mua":"Mua"} Nhảy cao · 1.000</button><button data-action="ability" data-ability="armament" data-price="3000">${abilities.armament?"Đã mua":"Mua"} Vũ trang · 3.000</button><button data-action="teleport" data-price="6000">Mua và dùng Dịch chuyển · 6.000</button></div><p>Dịch chuyển là vật phẩm dùng một lần; muốn dùng lại phải mua tiếp.</p>`);
  if(name==="Thợ Rèn")return showModal(`<h2>⚔️ Thợ Rèn – Cửa hàng kiếm</h2><p>Người mới không được tặng kiếm miễn phí. Giá dưới đây là giá mặc định của cửa hàng.</p><div class="shop-list"><button data-action="buy-sword" data-sword="Kiếm Beli" data-price="1000">Kiếm Beli · 1.000</button><button data-action="buy-sword" data-sword="Katana" data-price="5000">Katana · 5.000</button><button data-action="buy-sword" data-sword="Kiếm Mặt Trăng" data-price="15000">Kiếm Mặt Trăng · 15.000</button></div>`);
  if(name==="Bạn Của Tương Lai")return showModal(`<h2>🧭 Bạn Của Tương Lai</h2><p>Hãy luyện cấp và khám phá các đảo. Kho báu trên đảo này có thể mang lại 500 Beli.</p>`);
+ return showModal(`<h2>🧭 ${name}</h2><p>Chào nhà thám hiểm! Hòn đảo này đã được mở rộng. Hãy khám phá bờ biển, đánh quái và tìm kho báu. Nhấn E để trò chuyện với NPC, dùng thuyền hoặc trái ác quỷ để sang đảo khác.</p><p>Đảo hiện tại: <b>${islandNames[island]}</b>.</p>`);
 }
 function interact(){
  if(interiorMode){interiorMode=false;if(interiorGroup)interiorGroup.visible=false;if(worldGroup)worldGroup.visible=true;npcObjects.forEach(n=>n.visible=true);enemyObjects.forEach(e=>e.visible=true);hero.position.set(houseDoorPosition.x,0,houseDoorPosition.z-1.2);toast("Bạn đã ra khỏi nhà!");return}
@@ -234,27 +245,40 @@ function travelToIsland(direction=1){islandIndex=(islandIndex+direction+islands.
 function useFruitSkill(key){if(!fruit){toast("Bạn chưa có trái! Hãy tìm trái ngẫu nhiên trên đảo.");return}const need={KeyZ:1,KeyX:10,KeyC:30,KeyV:50,KeyF:100}[key];const skill={KeyZ:"Z",KeyX:"X",KeyC:"C",KeyV:"V",KeyF:"F"}[key];if(fruitMastery<need){toast(`Chiêu ${skill} cần ${need} thông thạo trái!`);return}if(skillCooldown>0||energy<12){toast("Chờ hồi chiêu hoặc năng lượng!");return}energy-=12;skillCooldown=.8;fruitMastery+=1;const near=enemyObjects.filter(e=>e.userData.alive&&e.position.distanceTo(hero.position)<(skill==="V"||skill==="F"?18:9));near.forEach(e=>{e.userData.hp-=(skill==="F"?8:skill==="V"?4:skill==="C"?3:skill==="X"?2:1)+Math.floor((stats["Trái ác quỷ"]||0)/10)+(fruit==="Nhựa"&&e.userData.hp/e.userData.maxHp<.5?Math.ceil((1-e.userData.hp/e.userData.maxHp)*4):0);if(e.userData.hp<=0){e.userData.alive=false;const respawnPos=e.position.clone(),respawnName=e.userData.name,wasBoss=!!e.userData.boss,deadIsland=island;scene.remove(e);recordEnemyKill();setTimeout(()=>{if(scene&&island===deadIsland)addEnemy(respawnPos.x,respawnPos.z,respawnName,wasBoss)},12000);beli+=100;gainExp(75)}});const colors={"Lửa":"#ff542e","Nước":"#36c9ff","Cây":"#4bd56a","Đất":"#b48a5b","Nhựa":"#a6f5ed","Buddha":"#ffe36b","Ánh Sáng":"#fff8a3","T-Rex":"#7c9b45","Rồng":"#b72c38"};const fx=new THREE.Mesh(new THREE.SphereGeometry(skill==="F"?7:skill==="V"?5:2.5,24,18),new THREE.MeshBasicMaterial({color:colors[fruit]||"#ffffff",transparent:true,opacity:.32,wireframe:true}));fx.position.copy(hero.position).add(new THREE.Vector3(0,1,0));scene.add(fx);setTimeout(()=>scene.remove(fx),350);updateUI();save();toast(`${fruit} ${skill} · +1 thông thạo`)}
 
 function createVoicePeer(remoteId,initiator){
- if(!localVoiceStream||voicePeers.has(remoteId))return;
- const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
- localVoiceStream.getTracks().forEach(track=>pc.addTrack(track,localVoiceStream));
- const audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;document.body.appendChild(audio);
- pc.ontrack=e=>{audio.srcObject=e.streams[0];audio.muted=!speakerEnabled||mutedVoiceUsers.has(remoteId);audio.play().catch(()=>{})};
- pc.onicecandidate=e=>{if(e.candidate)socket.emit('voice-signal',{targetId:remoteId,signal:{candidate:e.candidate}})};
+ if(!localVoiceStream||voicePeers.has(remoteId)||!socket?.connected)return;
+ const pc=new RTCPeerConnection({iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun.cloudflare.com:3478"}
+ ]});
+ localVoiceStream.getAudioTracks().forEach(track=>pc.addTrack(track,localVoiceStream));
+ const audio=document.createElement("audio");audio.autoplay=true;audio.playsInline=true;audio.setAttribute("playsinline","");audio.volume=1;audio.muted=!speakerEnabled||mutedVoiceUsers.has(remoteId);document.body.appendChild(audio);
+ pc.ontrack=e=>{audio.srcObject=e.streams?.[0]||new MediaStream([e.track]);audio.muted=!speakerEnabled||mutedVoiceUsers.has(remoteId);audio.play().catch(()=>toast("Chạm nút Loa để cho phép phát âm thanh."))};
+ pc.onicecandidate=e=>{if(e.candidate&&socket?.connected)socket.emit("voice-signal",{targetId:remoteId,signal:{candidate:e.candidate}})};
+ pc.onconnectionstatechange=()=>{if(pc.connectionState==="failed")toast("Voice chưa kết nối được. Hai người hãy thử tắt/bật mic; một số mạng cần máy chủ TURN.")};
  voicePeers.set(remoteId,{pc,audio});
- if(initiator)pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>socket.emit('voice-signal',{targetId:remoteId,signal:{description:pc.localDescription}})).catch(()=>toast('Không thể tạo kết nối voice.'));
+ if(initiator)pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>{if(socket?.connected)socket.emit("voice-signal",{targetId:remoteId,signal:{description:pc.localDescription}})}).catch(()=>toast("Không thể tạo kết nối voice."));
 }
 async function handleVoiceSignal(remoteId,signal){
- if(!voiceEnabled||!localVoiceStream)return;if(!voicePeers.has(remoteId))createVoicePeer(remoteId,false);const peer=voicePeers.get(remoteId);if(!peer)return;
- try{if(signal.description){await peer.pc.setRemoteDescription(signal.description);if(signal.description.type==='offer'){const answer=await peer.pc.createAnswer();await peer.pc.setLocalDescription(answer);socket.emit('voice-signal',{targetId:remoteId,signal:{description:peer.pc.localDescription}})}}else if(signal.candidate)await peer.pc.addIceCandidate(signal.candidate)}catch{toast('Kết nối voice bị gián đoạn.')}
+ if(!voiceEnabled||!localVoiceStream||!socket?.connected)return;
+ if(!voicePeers.has(remoteId))createVoicePeer(remoteId,false);const peer=voicePeers.get(remoteId);if(!peer)return;
+ try{if(signal.description){await peer.pc.setRemoteDescription(signal.description);if(signal.description.type==="offer"){const answer=await peer.pc.createAnswer();await peer.pc.setLocalDescription(answer);socket.emit("voice-signal",{targetId:remoteId,signal:{description:peer.pc.localDescription}})}}else if(signal.candidate){await peer.pc.addIceCandidate(signal.candidate)}}catch(err){console.warn("Voice signaling:",err);toast("Lỗi kết nối mic. Hãy thử tắt/bật Voice.")}
 }
-function closeVoicePeer(id){const peer=voicePeers.get(id);if(peer){peer.pc.close();peer.audio.remove();voicePeers.delete(id)}}
+function closeVoicePeer(id){const peer=voicePeers.get(id);if(peer){peer.pc.ontrack=null;peer.pc.close();peer.audio.pause();peer.audio.srcObject=null;peer.audio.remove();voicePeers.delete(id)}}
 async function toggleVoice(){
- if(voiceEnabled){voiceEnabled=false;socket?.emit('voice-toggle',false);[...voicePeers.keys()].forEach(closeVoicePeer);localVoiceStream?.getTracks().forEach(t=>t.stop());localVoiceStream=null;updateVoiceButtons();toast('Đã tắt micro.');return}
- try{localVoiceStream=await navigator.mediaDevices.getUserMedia({audio:true});voiceEnabled=true;socket?.emit('voice-toggle',true);for(const [id,o] of otherPlayers)if(o.voiceEnabled&&socket.id<id)createVoicePeer(id,true);toast('Đã bật voice chat.')}catch{voiceEnabled=false;toast('Không thể bật micro. Hãy cấp quyền microphone cho trang web.')}updateVoiceButtons();
+ if(voiceEnabled){voiceEnabled=false;socket?.emit("voice-toggle",false);[...voicePeers.keys()].forEach(closeVoicePeer);localVoiceStream?.getTracks().forEach(t=>t.stop());localVoiceStream=null;updateVoiceButtons();toast("Đã tắt micro.");return}
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){toast("Micro cần mở game bằng HTTPS (đường link Render) hoặc localhost.");return}
+ if(!socket?.connected){toast("Đang kết nối máy chủ. Thử bật mic lại sau vài giây.");return}
+ try{
+  localVoiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false});
+  const tracks=localVoiceStream.getAudioTracks();if(!tracks.length)throw new Error("Không tìm thấy microphone.");tracks.forEach(t=>{t.enabled=true});
+  voiceEnabled=true;socket.emit("voice-toggle",true);for(const [id,o] of otherPlayers)if(o.voiceEnabled&&socket.id<id)createVoicePeer(id,true);
+  toast("Đã bật micro. Hãy cho phép quyền Microphone trong trình duyệt.");
+ }catch(err){voiceEnabled=false;localVoiceStream?.getTracks().forEach(t=>t.stop());localVoiceStream=null;const msg=err?.name==="NotAllowedError"?"Bạn đã chặn quyền microphone. Hãy bật quyền Microphone trong cài đặt trang web.":err?.name==="NotFoundError"?"Thiết bị không tìm thấy microphone.":err?.name==="NotReadableError"?"Micro đang được ứng dụng khác sử dụng.":"Không bật được micro: "+(err?.message||"lỗi thiết bị");toast(msg)}
+ updateVoiceButtons();
 }
 function updateVoiceButtons(){if($('voiceBtn'))$('voiceBtn').textContent='🎙️ Voice: '+(voiceEnabled?'Bật':'Tắt');if($('speakerBtn'))$('speakerBtn').textContent='🔊 Loa: '+(speakerEnabled?'Bật':'Tắt')}
 $('voiceBtn').onclick=toggleVoice;
-$('speakerBtn').onclick=()=>{speakerEnabled=!speakerEnabled;voicePeers.forEach((p,id)=>p.audio.muted=!speakerEnabled||mutedVoiceUsers.has(id));updateVoiceButtons()};
+$('speakerBtn').onclick=()=>{speakerEnabled=!speakerEnabled;voicePeers.forEach((p,id)=>{p.audio.muted=!speakerEnabled||mutedVoiceUsers.has(id);if(speakerEnabled&&p.audio.srcObject)p.audio.play().catch(()=>toast('Trình duyệt đang chặn âm thanh. Hãy chạm lại nút Loa.'))});updateVoiceButtons()};
 $('voiceUsersBtn').onclick=()=>{const rows=[...otherPlayers.entries()].filter(([id,o])=>o.voiceEnabled).map(([id,o])=>'<div class="stat-row"><span>'+o.label.textContent+'</span><button data-action="voice-mute" data-id="'+id+'">'+(mutedVoiceUsers.has(id)?'Bật tiếng':'Tắt tiếng')+'</button></div>').join('');showModal('<h2>🔇 Người chơi Voice</h2>'+(rows||'<p>Chưa có người chơi nào bật voice.</p>'))};
 $('modalContent').addEventListener('click',e=>{const b=e.target.closest('[data-action="voice-mute"]');if(!b)return;const id=b.dataset.id;if(mutedVoiceUsers.has(id))mutedVoiceUsers.delete(id);else mutedVoiceUsers.add(id);const peer=voicePeers.get(id);if(peer)peer.audio.muted=!speakerEnabled||mutedVoiceUsers.has(id);$('voiceUsersBtn').click()});
 function openInventory(){
@@ -277,7 +301,7 @@ function showModal(html){$("modalContent").innerHTML=html;$("modal").classList.r
 function chat(t){const p=document.createElement("p");p.textContent=t;$("chatLog").appendChild(p);$("chatLog").scrollTop=$("chatLog").scrollHeight}
 async function command(s){const c=s.trim();const low=c.toLowerCase();if(["/code thành clo","/code upde 1","/code chính thức"].includes(low)){if(codes.includes(low)){toast("Code này đã được sử dụng!");return}codes.push(low);if(low==="/code chính thức"){beli+=300000;expBoostUntil=Date.now()+3600000;toast("Nhận 300.000 Beli và x2 EXP trong 1 giờ!")}else{beli+=3000;toast("Nhận thành công 3.000 Beli!")}updateUI();save();return}if(low.startsWith("/e ")){if(!player?.admin){toast("Chỉ Admin mới dùng được lệnh /e.");return}try{const r=await fetch("/api/admin/command",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionToken},body:JSON.stringify({command:c})});const d=await r.json();if(!r.ok)throw Error(d.error||"Lệnh thất bại");if(d.player){player=d.player;level=player.level||level;beli=player.beli??beli;race=player.race||race;fightingStyle=player.fightingStyle||fightingStyle;stats={...stats,...(player.stats||{})};if(player.sword!==sword){sword=player.sword||null;const old=hero.position.clone(),rot=hero.rotation.y;scene.remove(hero);hero=createCharacter(false);hero.position.copy(old);hero.rotation.y=rot;scene.add(hero)}socket?.emit("profile",{level,fruit,sword});updateUI()}toast(d.message||"Đã thực hiện lệnh Admin.");chat("[ADMIN] "+(d.message||"Lệnh thành công"));return}catch(err){toast(err.message);return}}toast("Lệnh không hợp lệ. Xem code trong mục 🎁") }
 // Khi đang nhập chat trên điện thoại, khóa thao tác chạm vào vùng chơi và nút điều khiển để tránh bấm nhầm.
-$("chatInput").addEventListener("focus",()=>document.body.classList.add("chat-typing"));
+$("chatInput").addEventListener("focus",()=>{document.body.classList.add("chat-typing");Object.keys(keys).forEach(k=>keys[k]=false)});
 $("chatInput").addEventListener("blur",()=>document.body.classList.remove("chat-typing"));
 $("chatForm").onsubmit=e=>{e.preventDefault();const v=$("chatInput").value.trim();if(!v)return;if(v.startsWith("/"))command(v);else if(socket)socket.emit("chat",{message:v});$("chatInput").value="";$("chatInput").blur()};
 async function save(){if(!player||!sessionToken)return;try{await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+sessionToken},body:JSON.stringify({level,beli,fruit,fruitInventory,fruitMastery,hasBoat,codes,exp,expBoostUntil,island,characterSkin,stats,statPoints,fightingStyle,race,raceUnlocks,sword,abilities,quests,pvpEnabled,x:hero?hero.position.x*10:180,y:hero?hero.position.z*10:220})})}catch{}}
@@ -303,3 +327,8 @@ $("touchAttack").addEventListener("pointerdown",e=>{e.preventDefault();attack()}
 bindHoldButton($("touchRun"),"ShiftLeft");$("touchFruitFlight").addEventListener("pointerdown",e=>{e.preventDefault();if(!fruit){toast("Bạn cần trang bị trái ác quỷ để bay!");return}if(energy<20&&!fruitFlight){toast("Không đủ năng lượng để bay!");return}fruitFlight=!fruitFlight;sailing=false;toast(fruitFlight?"Đã bật bay bằng trái!":"Đã dừng bay bằng trái.")});bindHoldButton($("touchDive"),"ControlLeft");$("touchJump").addEventListener("pointerdown",e=>{e.preventDefault();if(fruitFlight||flyEnabled)keys.Space=true;else jump()});$("touchJump").addEventListener("pointerup",()=>keys.Space=false);$("touchJump").addEventListener("pointercancel",()=>keys.Space=false);$("touchDash").addEventListener("pointerdown",e=>{e.preventDefault();dash()});
 $("touchInteract").addEventListener("pointerdown",e=>{e.preventDefault();interact()});
 ["Z","X","C","V","F"].forEach(k=>{const b=$("touch"+k);if(b)b.addEventListener("pointerdown",e=>{e.preventDefault();useFruitSkill("Key"+k)})});
+
+// Mobile wide-screen mode: expands the HUD and requests fullscreen/landscape where supported.
+const mobileWideBtn=$("mobileWideBtn");
+if(mobileWideBtn){mobileWideBtn.addEventListener("click",async()=>{const enabled=!document.body.classList.contains("mobile-wide");document.body.classList.toggle("mobile-wide",enabled);mobileWideBtn.textContent=enabled?"⛶ Thu nhỏ":"⛶ Màn hình rộng";if(enabled){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.();}catch{}try{await screen.orientation?.lock?.("landscape")}catch{toast("Thiết bị không hỗ trợ khóa ngang; hãy xoay điện thoại nằm ngang.")}}else{try{if(document.fullscreenElement)await document.exitFullscreen?.()}catch{}try{screen.orientation?.unlock?.()}catch{}}});}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&mobileWideBtn){document.body.classList.remove("mobile-wide");mobileWideBtn.textContent="⛶ Màn hình rộng"}});

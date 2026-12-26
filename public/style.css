@@ -50,3 +50,32 @@ body.chat-typing .mobile-controls{opacity:.35}
 #inventoryBtn{border-color:#d4b66b;background:linear-gradient(135deg,#4d3d1b,#173d52)}
 .modal-box .shop-list button:disabled{opacity:.55;cursor:default;border-color:#ffd36c}
 .modal-box .stat-row b{color:#ffe6a6}
+
+/* Giao dien HUD dien thoai rong hon va nut che do man hinh rong */
+.mobile-wide-btn{display:none;white-space:nowrap;font-size:11px;padding:8px 10px}
+body.mobile-mode .mobile-wide-btn{display:block}
+@media(max-width:700px){
+ body.mobile-mode .left-hud{width:43vw;max-width:230px;max-height:42vh;overflow:auto}
+ body.mobile-mode .right-hud{width:43vw;max-width:230px;max-height:53vh;overflow:auto}
+ body.mobile-mode .chat{width:42vw;max-width:250px}
+ body.mobile-mode .action-card button{min-width:0;flex:1 1 44%;font-size:10px;padding:8px 5px}
+ body.mobile-mode .fruit-card{min-width:0}
+ body.mobile-mode .top-stats{margin:0 auto;flex-wrap:wrap}
+ body.mobile-mode .brand{max-width:28vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.mobile-mode .mobile-actions{max-width:65vw;gap:5px}
+ body.mobile-mode .mobile-actions button{width:44px;height:48px}
+ body.mobile-mode.mobile-wide .left-hud{width:31vw;max-width:270px;max-height:68vh}
+ body.mobile-mode.mobile-wide .right-hud{width:31vw;max-width:270px;max-height:75vh}
+ body.mobile-mode.mobile-wide .chat{width:34vw;max-width:300px}
+ body.mobile-mode.mobile-wide .mobile-actions{max-width:58vw}
+ body.mobile-mode.mobile-wide .mobile-actions button{width:48px;height:52px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ body.mobile-mode .left-hud{width:30vw;max-width:250px;max-height:62vh}
+ body.mobile-mode .right-hud{width:30vw;max-width:250px;max-height:70vh}
+ body.mobile-mode .chat{width:30vw;max-width:250px;top:auto;bottom:70px}
+ body.mobile-mode .mobile-controls{bottom:6px;padding:0 10px}
+ body.mobile-mode .mobile-actions{max-width:60vw}
+}
+body.mobile-mode.chat-typing .mobile-controls{opacity:.25}
+
