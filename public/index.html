@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fruit Adventure Online — 3D</title>
+<meta name="theme-color" content="#071a2a"><title>Fruit Adventure Online — 3D Ocean Adventure</title>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -24,28 +24,27 @@
  <div class="auth-card"><div class="logo">🍈</div><div class="eyebrow">3D MULTIPLAYER ADVENTURE</div><h1>FRUIT ADVENTURE<br><span>ONLINE</span></h1>
  <p>Khám phá đại dương, săn kho báu và làm chủ sức mạnh trái cây.</p>
  <div class="tabs"><button class="tab active" data-mode="login">Đăng nhập</button><button class="tab" data-mode="register">Đăng ký</button></div>
- <form id="authForm"><label>Tên tài khoản</label><input id="username" required minlength="3" maxlength="16" placeholder="HaiTac123"><label>Mật khẩu</label><input id="password" type="password" required minlength="4" placeholder="Ít nhất 4 ký tự"><button class="primary" id="authSubmit">Vào game</button></form><div id="authError" class="error"></div>
+ <form id="authForm"><label>Tên tài khoản</label><input id="username" required minlength="3" maxlength="24" placeholder="HaiTac123"><label>Mật khẩu</label><input id="password" type="password" required minlength="4" placeholder="Ít nhất 4 ký tự"><button class="primary" id="authSubmit">Vào game</button></form><div id="authError" class="error"></div>
  </div>
 </div>
 <div id="game" class="hidden">
  <div id="world"></div>
- <header class="hud-top"><div class="brand">🍈 FRUIT ADVENTURE <b>ONLINE</b></div><div class="top-stats"><span>⭐ LV <b id="level">1</b>/20</span><span>🪙 <b id="beli">0</b></span><span>👥 <b id="online">1</b></span></div><button id="logout" class="glass-btn">Thoát</button></header>
- <section class="left-hud glass"><div class="player-line"><span class="avatar">🧑‍🚀</span><div><b id="playerName">Nhà thám hiểm</b><small>Kiếm Tân Thủ</small></div></div><div class="bar-label"><span>❤️ Máu</span><b id="hpText">100/100</b></div><div class="bar"><i id="hpBar"></i></div><div class="bar-label"><span>✨ Kinh nghiệm</span><b id="xpText">0/100</b></div><div class="bar"><i id="xpBar"></i></div><div class="mini-stats"><span>🍉 Trái:</span><b id="fruitName">Chưa có</b></div></section>
+ <header class="hud-top"><div class="brand">🍈 FRUIT ADVENTURE <b>ONLINE</b></div><div class="top-stats"><span>⭐ LV <b id="level">1</b>/<span id="levelCap">50</span></span><span>🪙 <b id="beli">0</b></span><span>👥 <b id="online">1</b></span></div><button id="logout" class="glass-btn">Thoát</button></header>
+ <section class="left-hud glass"><div class="player-line"><span class="avatar">🧑‍🚀</span><div><b id="playerName">Nhà thám hiểm</b><small>Kiếm Tân Thủ</small></div></div><div class="bar-label"><span>❤️ Máu</span><b id="hpText">100/100</b></div><div class="bar"><i id="hpBar"></i></div><div class="bar-label"><span>⚡ Năng lượng</span><b id="energyText">100/100</b></div><div class="bar energy"><i id="energyBar"></i></div><div class="bar-label"><span>✨ Kinh nghiệm</span><b id="xpText">0/100</b></div><div class="bar xp"><i id="xpBar"></i></div><div class="mini-stats"><span>🍉 Trái:</span><b id="fruitName">Chưa có</b></div><div class="mini-stats"><span>⭐ Thông thạo:</span><b id="masteryText">0</b></div><div class="mini-stats"><span>🧬 Tộc:</span><b id="raceText">Người</b></div><div class="mini-stats"><span>🥋 Võ:</span><b id="styleText">Võ Combat</b></div><div class="mini-stats"><span>⚔️ Kiếm:</span><b id="swordText">Chưa có</b></div></section>
  <section class="right-hud">
   <div class="glass island-card"><small>ĐANG KHÁM PHÁ</small><h2 id="islandName">Đảo Tân Thủ</h2><button id="islandBtn" class="gold-btn">Đến Đảo Kho Báu 🔒</button></div>
-  <div class="glass fruit-card"><div class="section-title">TRÁI SỨC MẠNH</div><div class="fruit-buttons"><button data-fruit="Lửa">🔥<small>Lửa</small></button><button data-fruit="Nước">💧<small>Nước</small></button><button data-fruit="Cây">🌳<small>Cây</small></button><button data-fruit="Đất">🪨<small>Đất</small></button></div></div>
-  <div class="glass skill-card"><div class="section-title">KỸ NĂNG TRÁI ÁC QUỶ</div><div class="skill-buttons"><button data-skill="Z"><b>Z</b><small>Chiêu 1</small></button><button data-skill="X"><b>X</b><small>Chiêu 2</small></button><button data-skill="C"><b>C</b><small>Chiêu 3</small></button><button data-skill="V"><b>V</b><small>Chiêu cuối</small></button></div><small class="skill-hint">Nhấn Z / X / C / V để thi triển</small></div>
-  <div class="glass action-card"><button id="libraryBtn">📚 Thư viện</button><button id="codeBtn">🎁 Nhập code</button><button id="healBtn">💚 Hồi phục</button></div>
+  <div class="glass fruit-card"><div class="section-title">KHO TRÁI NGẪU NHIÊN <b id="fruitCount">0/8</b></div><div id="fruitInventory" class="fruit-inventory"><span class="fruit-chip">🍈<small>Chưa có</small></span></div><div class="skill-row"><span id="skillZ">Z · 1</span><span id="skillX">X · 10</span><span id="skillC">C · 30</span><span id="skillV">V · 50</span><span id="skillF">F · 100</span></div><small class="mastery-hint">Thông thạo: Z 1 · X 10 · C 30 · V 50 · F 100</small></div>
+  <div class="glass action-card"><button id="libraryBtn">📚 Thư viện</button><button id="skinBtn">🎨 Tạo nhân vật</button><button id="codeBtn">🎁 Nhập code</button><button id="statsBtn">📊 Chỉ số (<b id="statPoints">0</b>)</button><button id="pvpBtn">⚔️ PvP: Tắt</button><button id="voiceBtn">🎙️ Voice: Tắt</button><button id="speakerBtn">🔊 Loa: Bật</button><button id="voiceUsersBtn">🔇 Người chơi Voice</button><button id="healBtn">💚 Hồi phục</button></div>
  </section>
- <div class="bottom-hud"><div class="quest glass"><b>📜 NHIỆM VỤ</b><span id="quest">Đánh bại 3 quái vật Slime</span><strong id="kills">0/3</strong></div><div class="controls glass">WASD di chuyển · Chuột xoay camera · Click / Space tấn công · Shift chạy · E tương tác</div></div>
- <div class="chat glass"><div id="chatLog"><p class="system">Chào mừng đến với Fruit Adventure Online!</p></div><form id="chatForm"><input id="chatInput" placeholder="Chat hoặc nhập /code..." maxlength="100"><button>➤</button></form></div>
+ <div class="bottom-hud"><div class="quest glass"><b>📜 NHIỆM VỤ</b><span id="quest">Đánh quái, tìm trái và khám phá 8 đảo</span><strong id="kills">0/3</strong></div><div class="controls glass">WASD di chuyển · Chuột xoay camera · Click / Space tấn công · Shift chạy · E tương tác</div></div>
+ <div class="chat glass"><div class="chat-title">💬 CHAT TOÀN MÁY CHỦ</div><div id="chatLog"><p class="system">Chào mừng đến với Fruit Adventure Online!</p></div><form id="chatForm"><input id="chatInput" placeholder="Chat, /code hoặc lệnh Admin /e ..." maxlength="100"><button>➤</button></form></div>
  <div class="crosshair">+</div>
  <div id="mobileControls" class="mobile-controls">
   <div class="mobile-pad">
    <button data-touch="forward">▲</button>
    <div><button data-touch="left">◀</button><button data-touch="back">▼</button><button data-touch="right">▶</button></div>
   </div>
-  <div class="mobile-actions"><button data-mobile-skill="Z">Z<small>Chiêu</small></button><button data-mobile-skill="X">X<small>Chiêu</small></button><button data-mobile-skill="C">C<small>Chiêu</small></button><button data-mobile-skill="V">V<small>Cuối</small></button><button id="touchAttack">⚔️<small>Đánh</small></button><button id="touchRun">🏃<small>Chạy</small></button><button id="touchInteract">✋<small>Mở</small></button></div>
+  <div class="mobile-actions"><button id="touchJump">⬆️<small>Nhảy</small></button><button id="touchDive">🌊<small>Lặn</small></button><button id="touchDash">💨<small>Lướt</small></button><button id="touchAttack">⚔️<small>Đánh</small></button><button id="touchRun">🏃<small>Chạy</small></button><button id="touchInteract">✋<small>Mở</small></button><button id="touchZ">Z<small>Chiêu</small></button><button id="touchX">X<small>Chiêu</small></button><button id="touchC">C<small>Chiêu</small></button><button id="touchV">V<small>Chiêu</small></button><button id="touchF">F<small>Chiêu</small></button></div>
  </div>
  <div id="modal" class="modal hidden"><div class="modal-box"><button id="closeModal" class="close">✕</button><div id="modalContent"></div></div></div>
  <div id="toast"></div>

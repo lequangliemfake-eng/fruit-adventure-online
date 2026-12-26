@@ -1,50 +1,52 @@
-# Fruit Adventure Online — 3D Third-Person
+# Fruit Adventure Online
 
-Game trình duyệt 3D góc nhìn thứ ba, dùng Three.js và Socket.IO.
+## Chạy game
 
-## Chạy trên Windows
-1. Cài Node.js 18 trở lên: https://nodejs.org/
-2. Giải nén ZIP.
-3. Mở thư mục đã giải nén, gõ `cmd` trên thanh địa chỉ Explorer.
-4. Chạy:
-   ```bash
-   npm install
-   npm start
-   ```
-5. Mở Chrome: http://localhost:3000
+```bash
+npm install
+npm start
+```
 
-## Chọn thiết bị và điều khiển
-Khi mở game, chọn Máy tính hoặc Điện thoại. Lựa chọn này bật giao diện điều khiển phù hợp.
+Mở `http://localhost:3000`.
 
-### Máy tính
-- WASD / phím mũi tên: di chuyển.
-- Giữ chuột trái hoặc phải và kéo: xoay camera.
-- Click hoặc Space: tấn công bằng kiếm.
-- Shift: chạy nhanh.
-- E: mở rương khi đứng gần rương ở Đảo Kho Báu.
+## Render + Neon PostgreSQL
 
-### Điện thoại / máy tính bảng
-- Dùng cụm nút cảm ứng bên trái để di chuyển.
-- Kéo vùng chơi để xoay camera.
-- Nút ⚔️ để đánh, 🏃 để chạy, ✋ để tương tác.
+Trên Render Web Service, đặt biến môi trường `DATABASE_URL` bằng Neon pooled connection string. Không đưa chuỗi kết nối vào GitHub. Server dùng PostgreSQL khi có `DATABASE_URL`, nếu không sẽ lưu trong `players.json`.
 
-## Nội dung
-- Đăng ký, đăng nhập; lưu level, Beli, trái và code đã dùng.
-- Góc nhìn 3D thứ ba, camera theo sau nhân vật.
-- Đảo Tân Thủ và Đảo Kho Báu mở ở Level 11.
-- Level tối đa 20, quái Slime, quái Đá Quỷ và Boss Kho Báu.
-- Bốn trái: Lửa, Nước, Cây, Đất.
-- Kiếm Tân Thủ, thư viện hướng dẫn, chat, người chơi online.
-- `/code thành clo` và `/code upde 1`: mỗi code +3.000 Beli, mỗi tài khoản một lần.
+## Nội dung đã tích hợp trong bản này
 
-## Multiplayer / triển khai
-Máy chủ Socket.IO đồng bộ vị trí và chat. `localhost` chỉ truy cập được trên máy đang chạy server. Muốn chơi qua Internet, triển khai Node.js app lên hosting hỗ trợ WebSocket và gửi URL công khai cho bạn bè.
-Three.js được tải từ jsDelivr CDN nên trình duyệt cần kết nối Internet.
-Đây là bản MVP; trước khi mở cộng đồng lớn nên bổ sung xác thực phiên, giới hạn tốc độ, lưu trữ DB và xác thực giao dịch phía server.
+- 8 đảo: Sea 1 gồm Tân Thủ, Kho Báu, Bánh Ngọt, Rồng; Sea 2 gồm Băng, Trên Mây, Núi Lửa, Bí Ẩn. Mua thuyền tại cầu cảng giá 1.500 Beli để đi biển.
+- NPC Độ, Quân Bịp, Minh Anh, Diệp, Tân Phát, Vũ Đình Trọng Thắng, Real Madrid, Thợ Rèn, Bạn Của Tương Lai và Quân Buồn Ngủ. NPC có mô hình 3D chuyển động; thư viện có nhà và Quân Buồn Ngủ nằm ôm gối với chữ Zzz.
+- Nhiệm vụ Minh Anh: 10 quái Bánh Ngọt, thưởng 3.600 Beli. Diệp: 8 quái Đau Tay, thưởng 3.000 EXP + 3.000 Beli. Tân Phát: 10 quái đảo Rồng, mở Võ Rồng. Mở tộc Quỷ sau 10 quái và Người Máy sau 20 quái theo nhiệm vụ của Vũ Đình Trọng Thắng.
+- 9 trái có thể sở hữu: Lửa, Nước, Cây, Đất, Nhựa, Buddha, Ánh Sáng, T-Rex, Rồng. 8 trái đầu theo bảng tỉ lệ quay đã chốt; T-Rex mua trong shop. Giá mua giữ theo bảng người chơi cung cấp. Quân Bịp quay trái (giá quay mặc định 500 Beli).
+- Trái Nhựa tăng sát thương khi mục tiêu còn ít máu. Trái Nước và Cây hồi 1 HP/giây khi lặn; trái khác mất 5 HP/giây. Giữ Ctrl khi đi thuyền để lặn.
+- Z/X/C/V/F dùng kỹ năng trái; mốc mặc định Z 1, X 10, C 30, V 50, F 100 thông thạo. F=100 là mốc bổ sung vì yêu cầu ban đầu chưa nêu mốc F.
+- Level người chơi thường tối đa 50; Admin không giới hạn. Mỗi lần lên cấp nhận 3 điểm chỉ số: Cận chiến, Phòng thủ, Kiếm, Trái ác quỷ. Không có chỉ số tốc độ. HP/Energy tự hồi; Phòng thủ tăng HP, Cận chiến tăng Energy.
+- Real Madrid bán Nhảy cao (1.000), Vũ trang (3.000), Dịch chuyển dùng một lần (6.000). Thợ Rèn bán kiếm; giá kiếm trong shop hiện là giá mặc định tạm thời vì danh sách yêu cầu chưa chốt giá.
+- PvP bật/tắt, gây sát thương người chơi gần đó khi cả hai cùng bật. Có thanh HP đối thủ.
+- Chat toàn máy chủ. Voice chat dùng WebRTC peer-to-peer, có bật/tắt micro, loa và tắt tiếng từng người. Trình duyệt cần quyền microphone và HTTPS/localhost; chỉ có STUN server nên một số mạng NAT nghiêm ngặt có thể không kết nối được nếu thiếu TURN.
+- Điều khiển máy tính và cảm ứng: WASD, Space, Shift, Q, E, chuột, Z/X/C/V/F. Q lướt tối đa 3 lần rồi chờ Energy hồi; Space nhấn 3 lần nhanh để nhảy cao.
+- Tạo skin nhân vật; lưu Level, EXP, Beli, trái, thông thạo, võ, tộc, kiếm, chỉ số, kỹ năng, nhiệm vụ, code, skin, thuyền, PvP và quyền Admin.
+- Code: `/code thành clo` +3.000 Beli; `/code upde 1` +3.000 Beli; `/code chính thức` +300.000 Beli và x2 EXP trong 1 giờ. Mỗi code dùng một lần/tài khoản.
 
+### Giá mặc định cần xác nhận
 
-## Bản nâng cấp đồ họa và thuyền
-- Bản đồ hai đảo được mở rộng, thêm cây, đá, làng và bờ biển.
-- Nhân vật có giáp vai, áo choàng, tóc, kiếm phát sáng.
-- Quái và boss có sừng, gai giáp và chi tiết nổi bật hơn.
-- Cầu cảng và NPC bán thuyền: đến cầu cảng ở phía nam đảo, nhấn E để mua thuyền giá 1.500 Beli; nhấn E lần nữa để lên/xuống thuyền. Khi lái thuyền, dùng WASD.
+- Quân Bịp quay trái: 500 Beli/lượt.
+- Thợ Rèn: Kiếm Beli 1.000; Katana 5.000; Kiếm Mặt Trăng 15.000 Beli.
+- Mở tộc Quỷ: 10 quái; Người Máy: 20 quái.
+- F: 100 thông thạo.
+
+## Lệnh Admin
+
+- `/e admin tên`
+- `/e lv số`
+- `/e beli số`
+- `/e ban tên thời gian` (ví dụ `10m`, `2h`, `3d`, `vĩnh viễn`)
+- `/e fly tên`
+- `/e kill tên`
+- `/e võ tên` hoặc `/e võ tên_người Võ Rồng`
+- `/e tộc tên` hoặc `/e tộc tên_người Quỷ`
+- `/e kiếm tên` hoặc `/e kiếm tên_người Katana`
+- `/e chỉ số tên canchien|phongthu|kiem|traiaquy số`
+
+AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn tại. Đăng ký tài khoản `(ADMIN) Tân Phát`, sau đó dùng AdminDZ chạy `/e admin (ADMIN) Tân Phát` để cấp quyền. Nếu tài khoản đã tồn tại khi server khởi động, server cũng tự xác nhận quyền Admin cho đúng tài khoản đó. Có thể đặt `ADMIN_PASSWORD` trên Render cho tài khoản bootstrap `Admin`.
