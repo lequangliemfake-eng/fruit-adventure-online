@@ -111,7 +111,8 @@ app.post("/api/save", auth, async (req, res) => {
   const allowedFruits = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Buddha", "Ánh Sáng", "T-Rex", "Rồng"];
   user.fruit = allowedFruits.includes(body.fruit) ? body.fruit : null;
   user.fruitInventory = Array.isArray(body.fruitInventory) ? [...new Set(body.fruitInventory.filter(x => allowedFruits.includes(x)))].slice(0, 9) : (user.fruitInventory || []);
-  user.fruitMastery = Math.max(0, Math.min(100000, Math.floor(Number(body.fruitMastery) || 0)));
+  user.fruitMastery = Math.max(0, Math.min(100000, Math.floor(Number(body.fruitMastery ?? user.fruitMastery) || 0)));
+  user.maxEnergy = Math.max(100, Math.min(1000000, Math.floor(Number(body.maxEnergy ?? user.maxEnergy) || 100)));
   const allowedIslands = ["beginner", "treasure", "candy", "dragon", "ice", "sky", "volcano", "mystery"];
   user.island = allowedIslands.includes(body.island) ? body.island : (user.island || "beginner");
   user.hasBoat = typeof body.hasBoat === "boolean" ? body.hasBoat : !!user.hasBoat;
@@ -144,7 +145,7 @@ function findOnline(name) { const wanted = name.toLowerCase(); for (const p of o
 app.post("/api/admin/command", auth, async (req, res) => {
   if (!req.user.admin) return res.status(403).json({ error: "Chỉ Admin mới dùng được lệnh này." });
   const raw = String(req.body.command || "").trim();
-  const match = raw.match(/^\/e\s+(admin|lv|beli|ban|fly|kill|võ|tộc|kiếm|chỉ\s+số)\s+(.+)$/iu);
+  const match = raw.match(/^\/e\s+(admin|lv|beli|ban|fly|kill|võ|tộc|kiếm|chỉ\s+số|thông\s+thạo)\s+(.+)$/iu);
   if (!match) return res.status(400).json({ error: "Sai cú pháp. Dùng /e admin tên, /e lv số, /e beli số, /e ban tên thời gian..." });
   const cmd = match[1].toLocaleLowerCase("vi-VN");
   const rest = match[2].trim();
@@ -192,8 +193,27 @@ app.post("/api/admin/command", auth, async (req, res) => {
     if(cmd==="kiếm"){if(granted==="Kiếm Bóng Tối"&&!target.admin)return res.status(403).json({error:"Kiếm Bóng Tối chỉ dành cho Admin."});target.sword=granted;}
     await saveUser(keyOf(target.username)); const targetOnline=getOnlineSocket(target.username); if(targetOnline){const onlinePlayer=targetOnline[1];onlinePlayer.sword=target.sword||null;onlinePlayer.fruit=target.fruit||null;onlinePlayer.level=target.level||1;io.emit("player-profile",onlinePlayer);} return res.json({ok:true,message:`Đã cấp ${granted} cho ${target.username}.`,player:keyOf(target.username)===req.userKey?publicUser(target):undefined});
   }
+  if (cmd === "thông thạo") {
+    const amount=Number(rest);
+    if(!Number.isFinite(amount)||amount<0||amount>100000)return res.status(400).json({error:"Dùng /e thông thạo 100 (từ 0 đến 100000)."});
+    req.user.fruitMastery=Math.floor(amount); await saveUser(req.userKey);
+    const entry=getOnlineSocket(req.user.username); if(entry)io.to(entry[0]).emit("admin-progression",{fruitMastery:req.user.fruitMastery});
+    return res.json({ok:true,message:`Đã đặt thông thạo trái ác quỷ = ${req.user.fruitMastery}.`,player:publicUser(req.user)});
+  }
   if (cmd === "chỉ số") {
-    const bits=rest.split(/\s+/); const amount=Number(bits.pop()); const statToken=bits.pop(); const stat=statAliases[keyOf(statToken)];
+    const bits=rest.split(/\s+/); const amount=Number(bits.pop());
+    const isEnergy=bits.length>=2 && keyOf(bits.slice(-2).join(" "))==="năng lượng";
+    const statToken=isEnergy?"năng lượng":bits.pop();
+    if(isEnergy || ["nangluong","energy"].includes(keyOf(statToken))){
+      if(isEnergy)bits.splice(-2,2);
+      if(!Number.isFinite(amount)||amount<100||amount>1000000)return res.status(400).json({error:"Dùng /e chỉ số năng lượng 3000 (từ 100 đến 1000000)."});
+      const targetName=bits.join(" "); const target=targetName?findUser(targetName):req.user;
+      if(!target)return res.status(404).json({error:`Không tìm thấy tài khoản ${targetName}.`});
+      target.maxEnergy=Math.floor(amount); await saveUser(keyOf(target.username));
+      const entry=getOnlineSocket(target.username); if(entry)io.to(entry[0]).emit("admin-progression",{maxEnergy:target.maxEnergy});
+      return res.json({ok:true,message:`Đã đặt năng lượng tối đa của ${target.username} = ${target.maxEnergy}.`,player:keyOf(target.username)===req.userKey?publicUser(target):undefined});
+    }
+    const stat=statAliases[keyOf(statToken)];
     // Short form edits the Admin's own stats: /e chỉ số máu 1.
     const targetName=bits.join(" "); const target=targetName?findUser(targetName):req.user;
     if(!target)return res.status(404).json({error:`Không tìm thấy tài khoản ${targetName}.`});

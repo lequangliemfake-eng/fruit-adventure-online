@@ -68,3 +68,8 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 - Minh Anh (Đảo Bánh Ngọt): 10 Kẹo Dẻo, 3.600 Beli + 4.000 EXP.
 - Tân Phát (Đảo Rồng): 10 Rồng Con, 3.000 Beli + 3.000 EXP; sau đó gặp Mơ để nhận Võ Rồng.
 - Mỗi đảo có nhà cửa và loại quái tạo hình riêng. Khi bơi ra khỏi bờ biển có hoạt ảnh bơi; dưới nước mất 5 HP/giây, trái Nước/Cây hồi 1 HP/giây.
+
+
+## Lệnh Admin mới
+- `/e chỉ số năng lượng 3000`: đặt năng lượng tối đa của Admin thành 3000. Có thể dùng `/e chỉ số tên_người_chơi năng lượng 3000` để đặt cho người chơi khác.
+- `/e thông thạo 100`: đặt thông thạo trái ác quỷ của Admin thành 100.
