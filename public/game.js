@@ -52,22 +52,44 @@ function sphere(parent,r,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(n
 function buildHouseInterior(){
  if(interiorGroup)scene.remove(interiorGroup);
  interiorGroup=new THREE.Group();interiorGroup.visible=false;scene.add(interiorGroup);
- const wall=mat("#ead7b5"),floor=mat("#9b6946"),wood=mat("#704326"),fabric=mat("#4c8fbd"),white=mat("#f1e7d4"),dark=mat("#39271f");
- // Sàn, tường sau và hai bên; mặt trước chừa cửa để dễ nhìn nội thất.
+ // Mỗi đảo có bảng màu và đồ trang trí riêng trong căn nhà của đảo đó.
+ const themes=[
+  {wall:'#ead7b5',floor:'#9b6946',wood:'#704326',fabric:'#4c8fbd',rug:'#a94e45',light:'#ffd89a',accent:'#d5ad68'},
+  {wall:'#e7d1a5',floor:'#8a6039',wood:'#62401f',fabric:'#c69a4d',rug:'#b47b35',light:'#ffe0a0',accent:'#e4b64d'},
+  {wall:'#ffe0ef',floor:'#c77fa5',wood:'#8b4d70',fabric:'#f08ab8',rug:'#d85e9c',light:'#ffd6ef',accent:'#fff0a8'},
+  {wall:'#d9a18a',floor:'#714333',wood:'#4d2923',fabric:'#b84d3e',rug:'#9d342c',light:'#ffb27c',accent:'#f0a04a'},
+  {wall:'#d9f3f8',floor:'#6599aa',wood:'#416b7d',fabric:'#bcecf5',rug:'#75c9df',light:'#c9f4ff',accent:'#efffff'},
+  {wall:'#e9efff',floor:'#8c9fc7',wood:'#596c99',fabric:'#c7d5ff',rug:'#a8b8e8',light:'#dce6ff',accent:'#fff4b8'},
+  {wall:'#e9b09a',floor:'#65352d',wood:'#47231f',fabric:'#d66b45',rug:'#b9432e',light:'#ff8a45',accent:'#ffc15c'},
+  {wall:'#c7b6e4',floor:'#51436e',wood:'#342849',fabric:'#9278bd',rug:'#69518f',light:'#d7b8ff',accent:'#b9a0ef'}
+ ];
+ const t=themes[islandIndex]||themes[0],wall=mat(t.wall),floor=mat(t.floor),wood=mat(t.wood),fabric=mat(t.fabric),white=mat('#f7f0e6'),dark=mat('#30252a'),accent=mat(t.accent);
+ // Căn nhà rộng, có cửa chính ở phía trước và cửa sổ hai bên.
  box(interiorGroup,12,.35,10,floor,0,-.2,0);
  box(interiorGroup,12,4,.35,wall,0,1.8,-5);
  box(interiorGroup,.35,4,10,wall,-6,1.8,0);box(interiorGroup,.35,4,10,wall,6,1.8,0);
  box(interiorGroup,3.9,4,.35,wall,-4.05,1.8,5);box(interiorGroup,3.9,4,.35,wall,4.05,1.8,5);
- // Cửa, cửa sổ và mái hiên.
- box(interiorGroup,1.9,2.7,.18,wood,0,1.15,4.85);box(interiorGroup,.12,2.8,.25,mat("#d5ad68"),.82,1.15,4.72);
- box(interiorGroup,2.2,1.25,.16,mat("#8ed8ee"),-3.5,2.45,-4.78);box(interiorGroup,2.3,.12,.2,wood,-3.5,2.45,-4.65);
- // Giường, bàn, ghế, tủ và đèn.
+ // Khung cửa và hai cửa sổ có khung gỗ.
+ box(interiorGroup,2.15,.18,.25,wood,0,2.65,4.86);box(interiorGroup,.18,2.7,.25,wood,-1.05,1.25,4.86);box(interiorGroup,.18,2.7,.25,wood,1.05,1.25,4.86);
+ box(interiorGroup,1.9,2.55,.16,wood,0,1.2,4.82);box(interiorGroup,.12,2.6,.2,accent,.82,1.2,4.7);
+ for(const x of [-3.5,3.5]){box(interiorGroup,2.1,1.35,.14,mat('#8ed8ee'),x,2.35,-4.78);box(interiorGroup,2.25,.13,.2,wood,x,2.35,-4.65);box(interiorGroup,.12,1.4,.2,wood,x,2.35,-4.65)}
+ // Nội thất cơ bản: giường, bàn, ghế, tủ, đèn và thảm.
  box(interiorGroup,3.2,.45,2.1,wood,-3.3,.18,-2.5);box(interiorGroup,3,.28,1.9,fabric,-3.3,.52,-2.5);box(interiorGroup,1.1,.28,.75,white,-4.1,.78,-3.05);
  box(interiorGroup,2.5,.18,1.2,wood,3.1,1.15,-2.8);for(const x of [2.1,4.1])for(const z of [-3.2,-2.4])box(interiorGroup,.16,1,.16,dark,x,.5,z);
- box(interiorGroup,.65,.9,.65,wood,2.6,.55,-.9);box(interiorGroup,.65,.9,.65,wood,3.6,.55,-.9);box(interiorGroup,2.8,2.8,1.2,wood,4.7,1.2,2.7);box(interiorGroup,2.4,1.8,.12,mat("#9c7656"),4.7,1.3,2.05);
- const lamp=new THREE.PointLight("#ffd89a",1.2,16);lamp.position.set(0,3.2,0);interiorGroup.add(lamp);
- const rug=new THREE.Mesh(new THREE.PlaneGeometry(4,3),mat("#a94e45"));rug.rotation.x=-Math.PI/2;rug.position.set(0,.005,1);interiorGroup.add(rug);
+ box(interiorGroup,.65,.9,.65,wood,2.6,.55,-.9);box(interiorGroup,.65,.9,.65,wood,3.6,.55,-.9);box(interiorGroup,2.8,2.8,1.2,wood,4.7,1.2,2.7);box(interiorGroup,2.4,1.8,.12,accent,4.7,1.3,2.05);
+ const rug=new THREE.Mesh(new THREE.PlaneGeometry(4,3),mat(t.rug));rug.rotation.x=-Math.PI/2;rug.position.set(0,.005,1);interiorGroup.add(rug);
+ const lamp=new THREE.PointLight(t.light,1.35,18);lamp.position.set(0,3.2,0);interiorGroup.add(lamp);
+ // Vật trang trí đặc trưng, giúp nội thất 8 đảo không bị giống nhau.
+ if(islandIndex===0){box(interiorGroup,1.8,1.8,.25,mat('#3c8056'),0,2.5,-4.65);box(interiorGroup,.35,2,.35,mat('#b88b52'),0,1,0);}
+ if(islandIndex===1){for(let i=0;i<3;i++){const gem=sphere(interiorGroup,.48,mat(['#e8c34e','#4ac6bd','#b78cff'][i]),-1.8+i*1.8,.8,-4.2,.8,1.2,.8)}box(interiorGroup,2.4,.55,1.1,mat('#a77a36'),0,.2,2.1)}
+ if(islandIndex===2){for(let i=0;i<5;i++)sphere(interiorGroup,.35,mat(['#ff80b5','#ffe17a','#9edcff'][i%3]),-2+i,2.2,-4.25,.9,.8,.9);box(interiorGroup,1.4,.7,1.2,mat('#f6a2c6'),0,.35,2.4)}
+ if(islandIndex===3){const dragon=sphere(interiorGroup,.9,mat('#b83b32'),0,2.1,-4.15,1.4,.7,.6);sphere(interiorGroup,.35,accent,0,2.3,-3.55);box(interiorGroup,2,.18,.8,mat('#7a392d'),0,.15,2.2)}
+ if(islandIndex===4){for(let i=0;i<4;i++)sphere(interiorGroup,.42,mat('#e9fbff'),-2+i*1.3,1.9,-4.25,.8,1.2,.8);box(interiorGroup,1.6,.7,1.2,mat('#b8e9f4'),0,.35,2.3)}
+ if(islandIndex===5){for(let i=0;i<3;i++){const cloud=sphere(interiorGroup,.75,mat('#ffffff'),-1.3+i*1.3,2.1,-4.15,1.2,.65,.8)}box(interiorGroup,1.8,.2,1.1,mat('#718dc0'),0,.2,2.3)}
+ if(islandIndex===6){for(let i=0;i<4;i++){const flame=sphere(interiorGroup,.32,mat('#ff6b32'),-1.8+i*1.2,1.4+(i%2)*.5,-4.2,.8,1.8,.8)}box(interiorGroup,2,.6,1.2,mat('#572b25'),0,.3,2.2)}
+ if(islandIndex===7){for(let i=0;i<4;i++)box(interiorGroup,.45,.45,.45,mat(['#a58ad4','#6c5a9c','#c5b4ed','#554477'][i]),-1.8+i*1.2,1.1,-4.2);box(interiorGroup,1.8,1.2,.3,mat('#3d3157'),0,1.2,-4.55)}
 }
+
 function buildIsland(){
  if(worldGroup)scene.remove(worldGroup);npcObjects.forEach(n=>{scene.remove(n);n.userData.label?.remove()});npcObjects=[];worldGroup=new THREE.Group();scene.add(worldGroup);
  const islandData=islands[islandIndex]||islands[0];
@@ -220,7 +242,7 @@ function npcDialog(name){
 }
 function interact(){
  if(interiorMode){interiorMode=false;if(interiorGroup)interiorGroup.visible=false;if(worldGroup)worldGroup.visible=true;npcObjects.forEach(n=>n.visible=true);enemyObjects.forEach(e=>e.visible=true);hero.position.set(houseDoorPosition.x,0,houseDoorPosition.z-1.2);toast("Bạn đã ra khỏi nhà!");return}
- if(islandIndex===0&&Math.hypot(hero.position.x-houseDoorPosition.x,hero.position.z-houseDoorPosition.z)<5){interiorMode=true;if(worldGroup)worldGroup.visible=false;if(interiorGroup)interiorGroup.visible=true;npcObjects.forEach(n=>n.visible=false);enemyObjects.forEach(e=>e.visible=false);hero.position.set(0,0,1.5);hero.rotation.y=Math.PI;toast("Đã vào nhà! Nhấn E ở cửa để đi ra.");return}
+ if(Math.hypot(hero.position.x-houseDoorPosition.x,hero.position.z-houseDoorPosition.z)<5){interiorMode=true;if(worldGroup)worldGroup.visible=false;if(interiorGroup)interiorGroup.visible=true;npcObjects.forEach(n=>n.visible=false);enemyObjects.forEach(e=>e.visible=false);hero.position.set(0,0,1.5);hero.rotation.y=Math.PI;toast("Đã vào nhà! Nhấn E ở cửa để đi ra.");return}
  if(fruitPickup&&hero.position.distanceTo(fruitPickup.position)<3){const found=fruitPickup.userData.name;fruit=found;if(!fruitInventory.includes(found))fruitInventory.push(found);scene.remove(fruitPickup);fruitPickup=null;toast(`Nhặt được trái ${found}!`);updateUI();save();setTimeout(()=>{if(scene&&!fruitPickup)spawnRandomFruit()},60000);return}
  const nearNpc=npcObjects.filter(n=>n.position.distanceTo(hero.position)<5.5).sort((a,b)=>a.position.distanceTo(hero.position)-b.position.distanceTo(hero.position))[0];
  if(nearNpc){npcDialog(nearNpc.userData.npcName);return}
