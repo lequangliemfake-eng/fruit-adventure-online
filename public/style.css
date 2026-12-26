@@ -16,3 +16,6 @@ body.mobile-mode{touch-action:none}body.mobile-mode .controls{display:none}body.
 .fruit-buttons button{min-width:0;padding:7px 3px;font-size:18px}
 .fruit-buttons button small{display:block;font-size:10px}
 @media(max-width:700px){.fruit-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}.right-hud{max-height:55vh;overflow:auto}.fruit-card{max-height:34vh;overflow:auto}}
+
+.sea-btn{width:100%;margin-top:7px;padding:8px;border:1px solid #4a91a8;border-radius:8px;background:linear-gradient(100deg,#164c67,#176b72);color:#d8f8ff;cursor:pointer;font-size:11px;font-weight:800}
+.sea-btn:hover{filter:brightness(1.2)}
