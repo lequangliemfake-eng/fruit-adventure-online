@@ -106,9 +106,7 @@ app.post("/api/login", async (req, res) => {
 app.post("/api/logout", auth, (req, res) => { sessions.delete(req.token); res.json({ ok: true }); });
 app.post("/api/save", auth, async (req, res) => {
   const body = req.body || {}; const user = req.user;
-  if (user.admin) {
-    user.level = Math.max(1, Number(body.level) || user.level || 1);
-  } else user.level = Math.max(1, Math.min(50, Number(body.level) || 1));
+  user.level = Math.max(1, user.admin ? Math.floor(Number(body.level) || user.level || 1) : Math.min(50, Math.floor(Number(body.level) || user.level || 1)));
   user.beli = Math.max(0, Number(body.beli) || 0);
   const allowedFruits = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Buddha", "Ánh Sáng", "T-Rex", "Rồng"];
   user.fruit = allowedFruits.includes(body.fruit) ? body.fruit : null;
@@ -153,7 +151,7 @@ app.post("/api/admin/command", auth, async (req, res) => {
   const keyOf = name => String(name || "").trim().toLocaleLowerCase("vi-VN");
   const findUser = name => users[keyOf(name)] || Object.values(users).find(u => keyOf(u.username) === keyOf(name));
   const getOnlineSocket = name => [...online.entries()].find(([, p]) => keyOf(p.username) === keyOf(name));
-  const statAliases = {"cận chiến":"Cận chiến","cận":"Cận chiến","canchien":"Cận chiến","phòng thủ":"Phòng thủ","phòng":"Phòng thủ","phongthu":"Phòng thủ","kiếm":"Kiếm","kiem":"Kiếm","trái ác quỷ":"Trái ác quỷ","trái":"Trái ác quỷ","traiaquy":"Trái ác quỷ"};
+  const statAliases = {"máu":"Phòng thủ","hp":"Phòng thủ","sinh lực":"Phòng thủ","cận chiến":"Cận chiến","cận":"Cận chiến","canchien":"Cận chiến","phòng thủ":"Phòng thủ","phòng":"Phòng thủ","phongthu":"Phòng thủ","kiếm":"Kiếm","kiem":"Kiếm","trái ác quỷ":"Trái ác quỷ","trái":"Trái ác quỷ","traiaquy":"Trái ác quỷ"};
   if (cmd === "admin") {
     const target = findUser(rest); if (!target) return res.status(404).json({error:`Không tìm thấy tài khoản ${rest}.`});
     target.admin = true; await saveUser(keyOf(target.username)); const onlineTarget=getOnlineSocket(target.username); if(onlineTarget){onlineTarget[1].admin=true;io.to(onlineTarget[0]).emit("admin-role",{admin:true});io.emit("player-profile",onlineTarget[1]);}
@@ -194,11 +192,15 @@ app.post("/api/admin/command", auth, async (req, res) => {
     if(cmd==="kiếm"){if(granted==="Kiếm Bóng Tối"&&!target.admin)return res.status(403).json({error:"Kiếm Bóng Tối chỉ dành cho Admin."});target.sword=granted;}
     await saveUser(keyOf(target.username)); const targetOnline=getOnlineSocket(target.username); if(targetOnline){const onlinePlayer=targetOnline[1];onlinePlayer.sword=target.sword||null;onlinePlayer.fruit=target.fruit||null;onlinePlayer.level=target.level||1;io.emit("player-profile",onlinePlayer);} return res.json({ok:true,message:`Đã cấp ${granted} cho ${target.username}.`,player:keyOf(target.username)===req.userKey?publicUser(target):undefined});
   }
-  if (cmd === "chỉ số" || cmd === "chỉ số") {
-    const bits=rest.split(/\s+/); const amount=Number(bits.pop()); const statToken=bits.pop(); const stat=statAliases[keyOf(statToken)]; const targetName=bits.join(" ");
-    const target=findUser(targetName); if(!target)return res.status(404).json({error:`Không tìm thấy tài khoản ${targetName}.`});
-    if(!stat || !Number.isFinite(amount) || amount<0)return res.status(400).json({error:"Dùng /e chỉ số tên canchien|phongthu|kiem|traiaquy số"});
-    target.stats=target.stats||{};target.stats[stat]=Math.floor(amount);await saveUser(keyOf(target.username));return res.json({ok:true,message:`Đã đặt ${stat} của ${target.username}: ${Math.floor(amount)}.`});
+  if (cmd === "chỉ số") {
+    const bits=rest.split(/\s+/); const amount=Number(bits.pop()); const statToken=bits.pop(); const stat=statAliases[keyOf(statToken)];
+    // Short form edits the Admin's own stats: /e chỉ số máu 1.
+    const targetName=bits.join(" "); const target=targetName?findUser(targetName):req.user;
+    if(!target)return res.status(404).json({error:`Không tìm thấy tài khoản ${targetName}.`});
+    if(!stat || !Number.isFinite(amount) || amount<0)return res.status(400).json({error:"Dùng /e chỉ số máu 1 hoặc /e chỉ số tên phòng thủ 10."});
+    target.stats=target.stats||{};target.stats[stat]=Math.floor(amount);await saveUser(keyOf(target.username));
+    const onlineTarget=getOnlineSocket(target.username);if(onlineTarget)io.to(onlineTarget[0]).emit("admin-stats",{stats:target.stats});
+    return res.json({ok:true,message:`Đã đặt ${stat} (máu/phòng thủ) của ${target.username}: ${Math.floor(amount)}.`,player:keyOf(target.username)===req.userKey?publicUser(target):undefined});
   }
   return res.status(400).json({error:"Lệnh chưa được hỗ trợ."});
 });

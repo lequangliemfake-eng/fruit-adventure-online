@@ -58,3 +58,13 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 - Khi nhập chat, phím Space được gõ dấu cách bình thường, không kích hoạt nhảy/đánh.
 - Trên điện thoại có nút **Màn hình rộng** để mở toàn màn hình và yêu cầu xoay ngang nếu thiết bị hỗ trợ.
 - Voice dùng WebRTC, yêu cầu trang HTTPS (Render) hoặc localhost và quyền Microphone của trình duyệt. Nếu mạng của người chơi chặn kết nối ngang hàng/NAT, cần cấu hình TURN server riêng; STUN không đảm bảo hoạt động trên mọi mạng.
+
+
+## Bản cập nhật tiến trình và nhiệm vụ
+- Cấp độ, EXP, Beli, điểm chỉ số, nhiệm vụ và vật phẩm lưu vào tài khoản/Neon; tự lưu định kỳ, khi ẩn tab và khi thoát.
+- Admin: `/e chỉ số máu 1` đặt Phòng thủ (tăng máu) thành 1; có thể dùng `/e chỉ số Tên phòng thủ 10` cho người chơi khác.
+- Độ (Đảo Tân Thủ): 5 Slime, 500 Beli + 500 EXP.
+- Diệp (Đảo Kho Báu): 5 Peo, 500 Beli + 2.000 EXP.
+- Minh Anh (Đảo Bánh Ngọt): 10 Kẹo Dẻo, 3.600 Beli + 4.000 EXP.
+- Tân Phát (Đảo Rồng): 10 Rồng Con, 3.000 Beli + 3.000 EXP; sau đó gặp Mơ để nhận Võ Rồng.
+- Mỗi đảo có nhà cửa và loại quái tạo hình riêng. Khi bơi ra khỏi bờ biển có hoạt ảnh bơi; dưới nước mất 5 HP/giây, trái Nước/Cây hồi 1 HP/giây.
