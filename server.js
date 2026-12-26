@@ -20,6 +20,7 @@ function loadUsers() {
 function saveUsers(users) { fs.writeFileSync(DB, JSON.stringify(users, null, 2)); }
 let users = loadUsers();
 const online = new Map();
+const VALID_ISLANDS = ["beginner", "treasure", "forest", "volcano", "candy", "dragon", "ice", "sky"];
 
 app.post("/api/register", async (req, res) => {
   const username = String(req.body.username || "").trim();
@@ -59,6 +60,7 @@ app.post("/api/save", (req, res) => {
   user.abilities = Array.isArray(req.body.abilities) ? req.body.abilities.slice(0,30) : (user.abilities || []);
   user.quests = req.body.quests && typeof req.body.quests === "object" ? req.body.quests : (user.quests || {});
   user.x = Number(x) || 180; user.y = Number(y) || 220;
+  user.island = VALID_ISLANDS.includes(req.body.island) ? req.body.island : (user.island || "beginner");
   saveUsers(users);
   res.json({ ok: true });
 });
@@ -69,7 +71,7 @@ io.on("connection", socket => {
     socket.data.username = username;
     online.set(socket.id, {
       id: socket.id, username, level: Number(level) || 1,
-      fruit: fruit || null, island: island || "beginner",
+      fruit: fruit || null, island: VALID_ISLANDS.includes(island) ? island : "beginner",
       x: 180, y: 220, direction: "down"
     });
     socket.emit("world", [...online.values()]);
@@ -80,7 +82,7 @@ io.on("connection", socket => {
     if (!p) return;
     p.x = Math.max(24, Math.min(976, Number(data.x) || p.x));
     p.y = Math.max(24, Math.min(576, Number(data.y) || p.y));
-    p.island = ["beginner","treasure","candy","dragon"].includes(data.island) ? data.island : "beginner";
+    p.island = VALID_ISLANDS.includes(data.island) ? data.island : "beginner";
     p.direction = data.direction || "down";
     socket.broadcast.emit("player-moved", p);
   });
