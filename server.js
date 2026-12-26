@@ -29,7 +29,7 @@ app.post("/api/register", async (req, res) => {
   if (password.length < 4) return res.status(400).json({ error: "Mật khẩu cần ít nhất 4 ký tự." });
   const key = username.toLowerCase();
   if (users[key]) return res.status(409).json({ error: "Tên tài khoản đã tồn tại." });
-  users[key] = { username, password: await bcrypt.hash(password, 10), level: 1, exp: 0, beli: 0, fruit: null, codes: [], island: "beginner", doubleExpUntil: 0, statPoints: 0, x: 180, y: 220 };
+  users[key] = { username, password: await bcrypt.hash(password, 10), level: 1, beli: 0, fruit: null, codes: [], x: 180, y: 220 };
   saveUsers(users);
   res.json({ ok: true, username });
 });
@@ -45,16 +45,12 @@ app.post("/api/login", async (req, res) => {
 });
 
 app.post("/api/save", (req, res) => {
-  const { username, level, exp, beli, fruit, codes, island, doubleExpUntil, statPoints, x, y } = req.body || {};
+  const { username, level, beli, fruit, codes, x, y } = req.body || {};
   const user = users[String(username || "").toLowerCase()];
   if (!user) return res.status(401).json({ error: "Tài khoản không hợp lệ." });
-  user.level = Math.max(1, Math.min(50, Number(level) || 1));
-  user.exp = Math.max(0, Number(exp) || 0);
+  user.level = Math.max(1, Math.min(20, Number(level) || 1));
   user.beli = Math.max(0, Number(beli) || 0);
-  user.fruit = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Ánh Sáng", "Buddha", "T-Rex", "Rồng"].includes(fruit) ? fruit : null;
-  user.island = ["beginner", "treasure", "candy", "dragon"].includes(island) ? island : "beginner";
-  user.doubleExpUntil = Math.max(0, Number(doubleExpUntil) || 0);
-  user.statPoints = Math.max(0, Number(statPoints) || 0);
+  user.fruit = ["Lửa", "Nước", "Cây", "Đất"].includes(fruit) ? fruit : null;
   user.codes = Array.isArray(codes) ? codes.slice(0, 20) : [];
   user.x = Number(x) || 180; user.y = Number(y) || 220;
   saveUsers(users);
@@ -78,7 +74,7 @@ io.on("connection", socket => {
     if (!p) return;
     p.x = Math.max(24, Math.min(976, Number(data.x) || p.x));
     p.y = Math.max(24, Math.min(576, Number(data.y) || p.y));
-    p.island = ["beginner", "treasure", "candy", "dragon"].includes(data.island) ? data.island : "beginner";
+    p.island = data.island === "treasure" ? "treasure" : "beginner";
     p.direction = data.direction || "down";
     socket.broadcast.emit("player-moved", p);
   });

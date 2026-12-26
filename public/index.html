@@ -29,11 +29,12 @@
 </div>
 <div id="game" class="hidden">
  <div id="world"></div>
- <header class="hud-top"><div class="brand">🍈 FRUIT ADVENTURE <b>ONLINE</b></div><div class="top-stats"><span>⭐ LV <b id="level">1</b>/50</span><span>🪙 <b id="beli">0</b></span><span>👥 <b id="online">1</b></span></div><button id="logout" class="glass-btn">Thoát</button></header>
+ <header class="hud-top"><div class="brand">🍈 FRUIT ADVENTURE <b>ONLINE</b></div><div class="top-stats"><span>⭐ LV <b id="level">1</b>/20</span><span>🪙 <b id="beli">0</b></span><span>👥 <b id="online">1</b></span></div><button id="logout" class="glass-btn">Thoát</button></header>
  <section class="left-hud glass"><div class="player-line"><span class="avatar">🧑‍🚀</span><div><b id="playerName">Nhà thám hiểm</b><small>Kiếm Tân Thủ</small></div></div><div class="bar-label"><span>❤️ Máu</span><b id="hpText">100/100</b></div><div class="bar"><i id="hpBar"></i></div><div class="bar-label"><span>✨ Kinh nghiệm</span><b id="xpText">0/100</b></div><div class="bar"><i id="xpBar"></i></div><div class="mini-stats"><span>🍉 Trái:</span><b id="fruitName">Chưa có</b></div></section>
  <section class="right-hud">
   <div class="glass island-card"><small>ĐANG KHÁM PHÁ</small><h2 id="islandName">Đảo Tân Thủ</h2><button id="islandBtn" class="gold-btn">Đến Đảo Kho Báu 🔒</button></div>
-  <div class="glass fruit-card"><div class="section-title">TRÁI SỨC MẠNH</div><div class="fruit-buttons"><button data-fruit="Lửa">🔥<small>Lửa</small></button><button data-fruit="Nước">💧<small>Nước</small></button><button data-fruit="Cây">🌳<small>Cây</small></button><button data-fruit="Đất">🪨<small>Đất</small></button><button data-fruit="Nhựa">🟣<small>Nhựa</small></button><button data-fruit="Ánh Sáng">✨<small>Ánh Sáng</small></button><button data-fruit="Buddha">🟡<small>Buddha</small></button><button data-fruit="T-Rex">🦖<small>T-Rex</small></button><button data-fruit="Rồng">🐉<small>Rồng</small></button></div></div>
+  <div class="glass fruit-card"><div class="section-title">TRÁI SỨC MẠNH</div><div class="fruit-buttons"><button data-fruit="Lửa">🔥<small>Lửa</small></button><button data-fruit="Nước">💧<small>Nước</small></button><button data-fruit="Cây">🌳<small>Cây</small></button><button data-fruit="Đất">🪨<small>Đất</small></button></div></div>
+  <div class="glass skill-card"><div class="section-title">KỸ NĂNG TRÁI ÁC QUỶ</div><div class="skill-buttons"><button data-skill="Z"><b>Z</b><small>Chiêu 1</small></button><button data-skill="X"><b>X</b><small>Chiêu 2</small></button><button data-skill="C"><b>C</b><small>Chiêu 3</small></button><button data-skill="V"><b>V</b><small>Chiêu cuối</small></button></div><small class="skill-hint">Nhấn Z / X / C / V để thi triển</small></div>
   <div class="glass action-card"><button id="libraryBtn">📚 Thư viện</button><button id="codeBtn">🎁 Nhập code</button><button id="healBtn">💚 Hồi phục</button></div>
  </section>
  <div class="bottom-hud"><div class="quest glass"><b>📜 NHIỆM VỤ</b><span id="quest">Đánh bại 3 quái vật Slime</span><strong id="kills">0/3</strong></div><div class="controls glass">WASD di chuyển · Chuột xoay camera · Click / Space tấn công · Shift chạy · E tương tác</div></div>
@@ -44,7 +45,7 @@
    <button data-touch="forward">▲</button>
    <div><button data-touch="left">◀</button><button data-touch="back">▼</button><button data-touch="right">▶</button></div>
   </div>
-  <div class="mobile-actions"><button id="touchAttack">⚔️<small>Đánh</small></button><button id="touchRun">🏃<small>Chạy</small></button><button id="touchInteract">✋<small>Mở</small></button></div>
+  <div class="mobile-actions"><button data-mobile-skill="Z">Z<small>Chiêu</small></button><button data-mobile-skill="X">X<small>Chiêu</small></button><button data-mobile-skill="C">C<small>Chiêu</small></button><button data-mobile-skill="V">V<small>Cuối</small></button><button id="touchAttack">⚔️<small>Đánh</small></button><button id="touchRun">🏃<small>Chạy</small></button><button id="touchInteract">✋<small>Mở</small></button></div>
  </div>
  <div id="modal" class="modal hidden"><div class="modal-box"><button id="closeModal" class="close">✕</button><div id="modalContent"></div></div></div>
  <div id="toast"></div>
