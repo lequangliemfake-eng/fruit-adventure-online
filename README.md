@@ -88,3 +88,10 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 - Thuyền có thể rời bờ biển để chuyển sang đảo tiếp theo; khi cập bến, bản đồ đảo tương ứng được dựng đầy đủ để người chơi đi bộ khám phá.
 
 Ghi chú kiểm thử: đã kiểm tra cú pháp JavaScript và cấu trúc ZIP. Chưa thực hiện kiểm thử trình duyệt nhiều người chơi hoặc triển khai Render trong phiên cập nhật này.
+
+
+## Bản vá NPC trên đảo
+- NPC được gắn trực tiếp vào nhóm cảnh của đảo hiện tại.
+- Có vòng đánh dấu vàng dưới chân và nhãn tên dễ nhìn.
+- Dời NPC khỏi khu vực núi, hồ, dung nham và phế tích; NPC đảo Trên Mây đặt đúng cao độ từng đảo nổi.
+- Chuyển động NPC giữ nguyên cao độ nền.
