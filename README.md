@@ -21,7 +21,7 @@ Trên Render Web Service, đặt biến môi trường `DATABASE_URL` bằng Neo
 - 9 trái có thể sở hữu: Lửa, Nước, Cây, Đất, Nhựa, Buddha, Ánh Sáng, T-Rex, Rồng. 8 trái đầu theo bảng tỉ lệ quay đã chốt; T-Rex mua trong shop. Giá mua giữ theo bảng người chơi cung cấp. Quân Bịp quay trái (giá quay mặc định 500 Beli).
 - Trái Nhựa tăng sát thương khi mục tiêu còn ít máu. Trái Nước và Cây hồi 1 HP/giây khi lặn; trái khác mất 5 HP/giây. Giữ Ctrl khi đi thuyền để lặn.
 - Z/X/C/V/F dùng kỹ năng trái; mốc mặc định Z 1, X 10, C 30, V 50, F 100 thông thạo. F=100 là mốc bổ sung vì yêu cầu ban đầu chưa nêu mốc F.
-- Level người chơi thường tối đa 50; Admin không giới hạn. Mỗi lần lên cấp nhận 3 điểm chỉ số: Cận chiến, Phòng thủ, Kiếm, Trái ác quỷ. Không có chỉ số tốc độ. HP/Energy tự hồi; Phòng thủ tăng HP, Cận chiến tăng Energy.
+- Level người chơi thường tối đa 100; Admin không giới hạn. Mỗi lần lên cấp nhận 3 điểm chỉ số: Cận chiến, Phòng thủ, Kiếm, Trái ác quỷ. Không có chỉ số tốc độ. HP/Energy tự hồi; Phòng thủ tăng HP, Cận chiến tăng Energy.
 - Real Madrid bán Nhảy cao (1.000), Vũ trang (3.000), Dịch chuyển dùng một lần (6.000). Thợ Rèn bán kiếm; giá kiếm trong shop hiện là giá mặc định tạm thời vì danh sách yêu cầu chưa chốt giá.
 - PvP bật/tắt, gây sát thương người chơi gần đó khi cả hai cùng bật. Có thanh HP đối thủ.
 - Chat toàn máy chủ. Voice chat dùng WebRTC peer-to-peer, có bật/tắt micro, loa và tắt tiếng từng người. Trình duyệt cần quyền microphone và HTTPS/localhost; chỉ có STUN server nên một số mạng NAT nghiêm ngặt có thể không kết nối được nếu thiếu TURN.
@@ -73,3 +73,16 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 ## Lệnh Admin mới
 - `/e chỉ số năng lượng 3000`: đặt năng lượng tối đa của Admin thành 3000. Có thể dùng `/e chỉ số tên_người_chơi năng lượng 3000` để đặt cho người chơi khác.
 - `/e thông thạo 100`: đặt thông thạo trái ác quỷ của Admin thành 100.
+
+
+## Lưu tiến trình người chơi
+- Tự lưu và khôi phục cấp độ (người chơi thường tối đa LV 100), EXP, máu hiện tại và năng lượng hiện tại.
+- Máu/năng lượng được giới hạn theo chỉ số tối đa của nhân vật.
+
+\n## Lệnh Admin bổ sung trong bản này
+- `/e trái tên_trái`: nhận trái theo tên.
+- `/e roll`: quay ngẫu nhiên trái theo bảng tỉ lệ.
+- `/e mua kiếm tên_kiếm`: cấp kiếm theo tên.
+- `/e chữ nội_dung`: gửi thông báo toàn máy chủ.
+- `/e chỉ số 3000000`: đặt cả 4 chỉ số thành cùng giá trị.
+- `/e ban tên 3000 giờ`: hỗ trợ thời gian ban theo phút, giờ, ngày, hoặc vĩnh viễn.

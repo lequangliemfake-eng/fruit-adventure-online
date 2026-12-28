@@ -106,13 +106,16 @@ app.post("/api/login", async (req, res) => {
 app.post("/api/logout", auth, (req, res) => { sessions.delete(req.token); res.json({ ok: true }); });
 app.post("/api/save", auth, async (req, res) => {
   const body = req.body || {}; const user = req.user;
-  user.level = Math.max(1, user.admin ? Math.floor(Number(body.level) || user.level || 1) : Math.min(50, Math.floor(Number(body.level) || user.level || 1)));
+  user.level = Math.max(1, user.admin ? Math.floor(Number(body.level) || user.level || 1) : Math.min(100, Math.floor(Number(body.level) || user.level || 1)));
   user.beli = Math.max(0, Number(body.beli) || 0);
   const allowedFruits = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Buddha", "Ánh Sáng", "T-Rex", "Rồng"];
   user.fruit = allowedFruits.includes(body.fruit) ? body.fruit : null;
   user.fruitInventory = Array.isArray(body.fruitInventory) ? [...new Set(body.fruitInventory.filter(x => allowedFruits.includes(x)))].slice(0, 9) : (user.fruitInventory || []);
   user.fruitMastery = Math.max(0, Math.min(100000, Math.floor(Number(body.fruitMastery ?? user.fruitMastery) || 0)));
   user.maxEnergy = Math.max(100, Math.min(1000000, Math.floor(Number(body.maxEnergy ?? user.maxEnergy) || 100)));
+  const maxHP = 100 + (Number(user.stats?.["Phòng thủ"]) || 0) * 5;
+  user.hp = Math.max(0, Math.min(maxHP, Number.isFinite(Number(body.hp)) ? Number(body.hp) : (Number(user.hp) || maxHP)));
+  user.energy = Math.max(0, Math.min(user.maxEnergy, Number.isFinite(Number(body.energy)) ? Number(body.energy) : (Number(user.energy) || user.maxEnergy)));
   const allowedIslands = ["beginner", "treasure", "candy", "dragon", "ice", "sky", "volcano", "mystery"];
   user.island = allowedIslands.includes(body.island) ? body.island : (user.island || "beginner");
   user.hasBoat = typeof body.hasBoat === "boolean" ? body.hasBoat : !!user.hasBoat;
@@ -145,10 +148,10 @@ function findOnline(name) { const wanted = name.toLowerCase(); for (const p of o
 app.post("/api/admin/command", auth, async (req, res) => {
   if (!req.user.admin) return res.status(403).json({ error: "Chỉ Admin mới dùng được lệnh này." });
   const raw = String(req.body.command || "").trim();
-  const match = raw.match(/^\/e\s+(admin|lv|beli|ban|fly|kill|võ|tộc|kiếm|chỉ\s+số|thông\s+thạo)\s+(.+)$/iu);
+  const match = raw.match(/^\/e\s+(admin|lv|beli|ban|fly|kill|võ|tộc|kiếm|mua\s+kiếm|trái|roll|chữ|chỉ\s+số|thông\s+thạo)(?:\s+(.+))?$/iu);
   if (!match) return res.status(400).json({ error: "Sai cú pháp. Dùng /e admin tên, /e lv số, /e beli số, /e ban tên thời gian..." });
   const cmd = match[1].toLocaleLowerCase("vi-VN");
-  const rest = match[2].trim();
+  const rest = (match[2] || "").trim();
   const keyOf = name => String(name || "").trim().toLocaleLowerCase("vi-VN");
   const findUser = name => users[keyOf(name)] || Object.values(users).find(u => keyOf(u.username) === keyOf(name));
   const getOnlineSocket = name => [...online.entries()].find(([, p]) => keyOf(p.username) === keyOf(name));
@@ -158,17 +161,48 @@ app.post("/api/admin/command", auth, async (req, res) => {
     target.admin = true; await saveUser(keyOf(target.username)); const onlineTarget=getOnlineSocket(target.username); if(onlineTarget){onlineTarget[1].admin=true;io.to(onlineTarget[0]).emit("admin-role",{admin:true});io.emit("player-profile",onlineTarget[1]);}
     return res.json({ok:true,message:`Đã cấp quyền Admin cho ${target.username}.`});
   }
+  if (cmd === "roll") {
+    const fruits = ["Lửa", "Nước", "Cây", "Đất", "Nhựa", "Buddha", "Ánh Sáng", "Rồng"];
+    const weights = [14.22, 16.59, 4.74, 10.90, 33.18, 4.74, 15.16, 0.47];
+    let pick = Math.random() * weights.reduce((a,b)=>a+b,0), chosen = fruits[0];
+    for (let i=0;i<fruits.length;i++) { pick -= weights[i]; if (pick <= 0) { chosen=fruits[i]; break; } }
+    req.user.fruit = chosen;
+    req.user.fruitInventory = [...new Set([...(req.user.fruitInventory||[]), chosen])];
+    await saveUser(req.userKey);
+    const entry=getOnlineSocket(req.user.username); if(entry) io.to(entry[0]).emit("admin-progression",{fruit:chosen,fruitInventory:req.user.fruitInventory});
+    return res.json({ok:true,message:`Roll ra trái ${chosen}!`,player:publicUser(req.user)});
+  }
+  if (cmd === "trái") {
+    const fruit = ["Lửa","Nước","Cây","Đất","Nhựa","Buddha","Ánh Sáng","T-Rex","Rồng"].find(x=>keyOf(x)===keyOf(rest));
+    if(!fruit)return res.status(400).json({error:"Tên trái không hợp lệ."});
+    req.user.fruit=fruit; req.user.fruitInventory=[...new Set([...(req.user.fruitInventory||[]),fruit])];
+    await saveUser(req.userKey); const entry=getOnlineSocket(req.user.username);
+    if(entry)io.to(entry[0]).emit("admin-progression",{fruit,fruitInventory:req.user.fruitInventory});
+    return res.json({ok:true,message:`Đã nhận trái ${fruit}.`,player:publicUser(req.user)});
+  }
+  if (cmd === "mua kiếm") {
+    const sword = swords.find(x=>keyOf(x)===keyOf(rest));
+    if(!sword)return res.status(400).json({error:`Tên kiếm không hợp lệ. Chọn: ${swords.join(", ")}.`});
+    req.user.sword=sword; await saveUser(req.userKey);
+    const entry=getOnlineSocket(req.user.username); if(entry)io.to(entry[0]).emit("admin-progression",{sword});
+    return res.json({ok:true,message:`Đã cấp kiếm ${sword}.`,player:publicUser(req.user)});
+  }
+  if (cmd === "chữ") {
+    if(!rest)return res.status(400).json({error:"Dùng /e chữ nội dung thông báo."});
+    io.emit("chat",{username:"[THÔNG BÁO ADMIN]",message:rest.slice(0,100)});
+    return res.json({ok:true,message:"Đã gửi thông báo toàn máy chủ."});
+  }
   if (cmd === "lv" || cmd === "beli") {
     const amount = Number(rest); if (!Number.isFinite(amount) || amount < 0) return res.status(400).json({error:"Giá trị không hợp lệ."});
-    if (cmd === "lv") req.user.level = Math.max(1, req.user.admin ? Math.floor(amount) : Math.min(50, Math.floor(amount)));
+    if (cmd === "lv") req.user.level = Math.max(1, req.user.admin ? Math.floor(amount) : Math.min(100, Math.floor(amount)));
     else req.user.beli = Math.floor(amount);
     await saveUser(req.userKey); return res.json({ok:true,message:`Đã đặt ${cmd.toUpperCase()} = ${Math.floor(amount)}.`,player:publicUser(req.user)});
   }
   if (cmd === "ban") {
     let targetName, duration; if (/\s+vĩnh\s+viễn$/i.test(rest)) { targetName = rest.replace(/\s+vĩnh\s+viễn$/i, "").trim(); duration = "vĩnh viễn"; } else { const bits = rest.split(/\s+/); duration = bits.pop(); targetName = bits.join(" "); }
     const target = findUser(targetName); if (!target) return res.status(404).json({error:`Không tìm thấy tài khoản ${targetName}.`});
-    const dm = duration.match(/^(\d+)(m|h|d)$/i); const ms = dm ? Number(dm[1]) * ({m:60000,h:3600000,d:86400000}[dm[2].toLowerCase()]) : (/^(vĩnh viễn|permanent)$/i.test(duration) ? 3650*86400000 : 0);
-    if (!ms) return res.status(400).json({error:"Thời gian dùng dạng 10m, 2h, 3d hoặc vĩnh viễn."});
+    const dm = duration.match(/^(\d+)(m|h|d|phút|giờ|ngày)$/iu); const units = {m:60000,h:3600000,d:86400000,"phút":60000,"giờ":3600000,"ngày":86400000}; const ms = dm ? Number(dm[1]) * units[dm[2].toLocaleLowerCase("vi-VN")] : (/^(vĩnh viễn|permanent)$/i.test(duration) ? 3650*86400000 : 0);
+    if (!ms) return res.status(400).json({error:"Thời gian dùng dạng 10m, 2h, 3d, 3000 giờ hoặc vĩnh viễn."});
     target.bannedUntil = Date.now()+ms; const entry=getOnlineSocket(target.username); if(entry)io.sockets.sockets.get(entry[0])?.disconnect(true);
     await saveUser(keyOf(target.username)); return res.json({ok:true,message:`Đã cấm ${target.username} trong ${duration}.`});
   }
@@ -201,6 +235,14 @@ app.post("/api/admin/command", auth, async (req, res) => {
     return res.json({ok:true,message:`Đã đặt thông thạo trái ác quỷ = ${req.user.fruitMastery}.`,player:publicUser(req.user)});
   }
   if (cmd === "chỉ số") {
+    if (/^[\\d,]+$/.test(rest)) {
+      const amount=Number(rest.replace(/,/g,""));
+      if(!Number.isFinite(amount)||amount<0||amount>10000000)return res.status(400).json({error:"Giá trị chỉ số phải từ 0 đến 10.000.000."});
+      req.user.stats={...(req.user.stats||{}),"Cận chiến":Math.floor(amount),"Phòng thủ":Math.floor(amount),"Kiếm":Math.floor(amount),"Trái ác quỷ":Math.floor(amount)};
+      await saveUser(req.userKey); const entry=getOnlineSocket(req.user.username);
+      if(entry)io.to(entry[0]).emit("admin-stats",{stats:req.user.stats});
+      return res.json({ok:true,message:`Đã đặt tất cả chỉ số = ${Math.floor(amount)}.`,player:publicUser(req.user)});
+    }
     const bits=rest.split(/\s+/); const amount=Number(bits.pop());
     const isEnergy=bits.length>=2 && keyOf(bits.slice(-2).join(" "))==="năng lượng";
     const statToken=isEnergy?"năng lượng":bits.pop();
