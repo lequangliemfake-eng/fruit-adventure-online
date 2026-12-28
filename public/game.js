@@ -142,43 +142,45 @@ function buildIsland(){
  // Bố cục cây và công trình thay đổi theo từng hòn đảo.
  if(islandIndex===0){
   for(let i=0;i<20;i++){const a=i*Math.PI*2/20;makeTree(Math.cos(a)*43,Math.sin(a)*42,false)}
-  for(const [x,z] of [[-24,-15],[-8,-22],[12,-20],[27,-8],[-26,12],[22,18]]){makeHouse(x,z,"#b8794a","#a74737","#4a2c1b",0)}
+  for(const [x,z] of [[-28,-18],[-12,-25],[7,-25],[25,-16],[-29,7],[-12,18],[12,17],[29,8],[2,34]])makeHouse(x,z,"#b8794a","#a74737","#4a2c1b",0);
   const mill=new THREE.Group();mill.position.set(31,0,17);box(mill,2,7,2,mat("#a97845"),0,3.5,0);const cap=new THREE.Mesh(new THREE.ConeGeometry(3,2.5,4),mat("#9c3c31"));cap.position.y=8;mill.add(cap);for(let i=0;i<4;i++){const blade=box(mill,.55,7,.3,mat("#e8d7a9"),0,8,0);blade.rotation.z=i*Math.PI/2}worldGroup.add(mill);
  }else if(islandIndex===1){
   for(let i=0;i<12;i++){const a=i*Math.PI/6;makeTree(Math.cos(a)*48,Math.sin(a)*45,true)}
-  for(const [x,z] of [[-25,-17],[-9,-22],[10,-20],[27,-15],[-25,13],[23,15]])makeHouse(x,z,"#c29a61","#745033","#392719",1);
+  for(const [x,z] of [[-29,-20],[-13,-25],[5,-25],[24,-19],[-30,8],[-14,17],[10,18],[28,10],[0,34]])makeHouse(x,z,"#c29a61","#745033","#392719",1);
   for(const x of [-12,12]){box(worldGroup,2,8,2,mat("#ad9a79"),x,4,-35);const cap=new THREE.Mesh(new THREE.ConeGeometry(4,3,4),mat("#806344"));cap.position.set(x,9,-35);worldGroup.add(cap)}
   box(worldGroup,34,1,3,mat("#b69a72"),0,.4,-39);for(const x of [-17,17])box(worldGroup,2,8,2,mat("#a98d65"),x,4,-39);
  }else if(islandIndex===2){
   for(let i=0;i<14;i++){const a=i*Math.PI*2/14;makeCandyTree(Math.cos(a)*43,Math.sin(a)*39)}
-  for(const [x,z] of [[-23,-16],[-7,-24],[11,-19],[25,-7],[-22,14],[20,17]])makeCakeHouse(x,z);
+  for(const [x,z] of [[-28,-18],[-13,-26],[4,-25],[23,-17],[-29,8],[-13,18],[9,19],[27,9],[0,35]])makeCakeHouse(x,z);
   for(let i=0;i<5;i++){const lollipop=sphere(worldGroup,1,mat(["#ff77b7","#ffe36b","#8bdfff"][i%3]),-38+i*18,2,32,.75,2.8,.75);const stick=box(worldGroup,.25,4,.25,mat("#f4e6d0"),-38+i*18,-.3,32)}
  }else if(islandIndex===3){
   for(let i=0;i<18;i++){const a=i*Math.PI*2/18;makeTree(Math.cos(a)*45,Math.sin(a)*43,false)}
   addMountain(0,0,23,"#81503d");addWaterfall(12,7,-13);addCaveEntrance(-25,0,-25,"#241b1b");
-  for(const [x,z] of [[-30,17],[27,20],[-18,-35]])makeHouse(x,z,"#956044","#4e2b25","#291b18",3);
+  for(const [x,z] of [[-31,18],[29,20],[-22,-34],[0,37],[-36,-12],[35,-15],[12,-38]])makeHouse(x,z,"#956044","#4e2b25","#291b18",3);
  }else if(islandIndex===4){
   for(let i=0;i<16;i++){const a=i*Math.PI/8;makeIcePine(Math.cos(a)*44,Math.sin(a)*42)}
   addMountain(-20,-18,18,"#c8edf6");addMountain(18,-30,24,"#e9fbff");
   const lake=new THREE.Mesh(new THREE.CircleGeometry(17,48),mat("#a9e6f3",.2));lake.rotation.x=-Math.PI/2;lake.position.set(4,.2,10);worldGroup.add(lake);
-  for(const [x,z] of [[-29,12],[-13,25],[19,22],[30,5]])makeHouse(x,z,"#c4e6ee","#5d9bb2","#31586c",4);
+  for(const [x,z] of [[-31,12],[-17,27],[5,29],[24,20],[32,2],[-27,-25],[0,-39],[27,-30]])makeHouse(x,z,"#c4e6ee","#5d9bb2","#31586c",4);
   box(worldGroup,3,.5,28,mat("#bdebf5"),4,.35,10);
  }else if(islandIndex===5){
   // Các mảng đảo nổi có bệ đá, cầu nối và thác mây.
   for(const [x,y,z,r] of [[-27,3,-15,15],[0,8,-28,19],[28,5,-12,15],[-8,2,20,17]]){const rock=new THREE.Mesh(new THREE.CylinderGeometry(r*.85,r*1.1,5,9),mat("#8298b8"));rock.position.set(x,y-3,z);worldGroup.add(rock);const top=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.9,1.2,12),mat("#c4d6e9"));top.position.set(x,y,z);worldGroup.add(top);for(let k=0;k<4;k++)sphere(worldGroup,1,mat("#ffffff"),x-5+k*3,y+1,z+4,.9,.55,.8)}
   box(worldGroup,4,.5,24,mat("#d8e7f5"),-12,5,-20);box(worldGroup,4,.5,22,mat("#d8e7f5"),14,6,-19);
+  // Cụm nhà trên các đảo nổi: nhà mây và nhà đá có mái nhọn.
+  for(const [x,y,z] of [[-27,3,-15],[0,8,-28],[28,5,-12],[-8,2,20]]){const home=new THREE.Group();home.position.set(x,y,z);box(home,7,4.2,6,mat("#dbe6f7"),0,2.1,0);box(home,1.5,2.6,.18,mat("#607da8"),0,1.3,3.08);const roof=new THREE.Mesh(new THREE.ConeGeometry(5.2,3.2,4),mat("#738bb7"));roof.position.y=5.8;roof.rotation.y=Math.PI/4;home.add(roof);worldGroup.add(home)}
   const castle=new THREE.Group();castle.position.set(0,9,-29);box(castle,18,10,13,mat("#718bb4"),0,5,0);for(const x of [-7,7])for(const z of [-5,5]){const tower=new THREE.Mesh(new THREE.CylinderGeometry(1.6,2,13,8),mat("#d6e2f3"));tower.position.set(x,6,z);castle.add(tower);const roof=new THREE.Mesh(new THREE.ConeGeometry(2.4,4,8),mat("#657fae"));roof.position.set(x,14,z);castle.add(roof)}worldGroup.add(castle);
  }else if(islandIndex===6){
   for(let i=0;i<12;i++){const a=i*Math.PI/6;const rock=sphere(worldGroup,1,mat("#382b2a"),Math.cos(a)*45,.3,Math.sin(a)*43,2.8,1.5,2.5)}
   addMountain(0,-5,29,"#392321");const lava=mat("#ff572b",.35);lava.emissive=new THREE.Color("#b52a12");lava.emissiveIntensity=.8;
   for(const [x,z,rot] of [[-7,5,-.25],[0,16,.1],[9,27,.28]]){const river=box(worldGroup,5,.35,25,lava,x,.1,z);river.rotation.y=rot}
   addCaveEntrance(27,0,-18,"#190f10");
-  for(const [x,z] of [[-30,20],[28,19],[-26,-30]])makeHouse(x,z,"#51302b","#2b1b1a","#160f10",6);
+  for(const [x,z] of [[-32,20],[29,19],[-26,-30],[0,38],[-38,-10],[35,-13],[12,-39]])makeHouse(x,z,"#51302b","#2b1b1a","#160f10",6);
  }else{
   for(let i=0;i<20;i++){const a=i*Math.PI/10;makeDeadTree(Math.cos(a)*43,Math.sin(a)*42)}
   const wall=mat("#6e6477");for(let i=0;i<16;i++){const a=i*Math.PI/8;const pillar=box(worldGroup,2.2,7,.9,wall,Math.cos(a)*31,3.3,Math.sin(a)*31);pillar.rotation.y=-a}
   addRuin(0,-8);addCaveEntrance(-25,0,23,"#17131e");
-  for(const [x,z] of [[-30,18],[28,20],[-27,-28]])makeHouse(x,z,"#62576c","#393146","#201c2a",7);
+  for(const [x,z] of [[-32,18],[29,20],[-27,-28],[0,38],[-38,-10],[35,-13],[12,-39]])makeHouse(x,z,"#62576c","#393146","#201c2a",7);
  }
  // treasure chest / quest giver landmark
  const cx=island==="beginner"?8:0,cz=island==="beginner"?5:-9;
@@ -192,12 +194,12 @@ function buildIsland(){
   // Nhà thư viện nhỏ và Quân Buồn Ngủ nằm ôm gối, có chữ Zzz.
   const lib= new THREE.Group();lib.position.set(20,0,-16);box(lib,9,5,8,mat("#8c6245"),0,2.5,0);const roof=new THREE.Mesh(new THREE.ConeGeometry(7,3,4),mat("#425b78"));roof.position.set(0,6.3,0);roof.rotation.y=Math.PI/4;lib.add(roof);box(lib,2,3,.2,mat("#4a2c1b"),0,1.5,4.1);worldGroup.add(lib);addNPC(20,-11,"Quân Buồn Ngủ",islandIndex);const sleepy=npcObjects[npcObjects.length-1];sleepy.rotation.z=Math.PI/2;sleepy.position.y=.25;sleepy.userData.eyeLeft.scale.y=.12;sleepy.userData.eyeRight.scale.y=.12;sleepy.userData.leftArm.rotation.x=-1.1;sleepy.userData.rightArm.rotation.x=-1.1;const pillow=new THREE.Mesh(new THREE.BoxGeometry(1.7,.45,1.2),mat("#f4eee0"));pillow.position.set(20,.25,-11.8);worldGroup.add(pillow);sleepy.userData.label.textContent="💤 Quân Buồn Ngủ · Zzz"; }
  if(islandIndex===1){addNPC(-5,7,"Quân Bịp",islandIndex);addNPC(7,-5,"Bạn Của Tương Lai",islandIndex);addNPC(17,7,"Diệp",islandIndex);addNPC(-18,-12,"Ông Bán Kiếm",islandIndex);}
- if(islandIndex===2)addNPC(-5,7,"Minh Anh",islandIndex);
+ if(islandIndex===2){addNPC(-5,7,"Minh Anh",islandIndex);addNPC(18,8,"Người Bán Kẹo",islandIndex);}
  if(islandIndex===3){addNPC(-5,7,"Tân Phát",islandIndex);addNPC(8,6,"Mơ",islandIndex);}
- if(islandIndex===4){addNPC(-5,7,"Vũ Đình Trọng Thắng",islandIndex);addNPC(17,-13,"Người Gác Băng",islandIndex);}
- if(islandIndex===5){addNPC(-8,9,"Người Gác Mây",islandIndex);addNPC(18,-12,"Thợ Săn Trên Mây",islandIndex);}
- if(islandIndex===6){addNPC(-8,9,"Người Gác Núi Lửa",islandIndex);addNPC(18,-12,"Thợ Rèn Dung Nham",islandIndex);}
- if(islandIndex===7){addNPC(-8,9,"Nhà Thám Hiểm Bí Ẩn",islandIndex);addNPC(18,-12,"Người Giữ Kho Báu",islandIndex);}
+ if(islandIndex===4){addNPC(-5,7,"Vũ Đình Trọng Thắng",islandIndex);addNPC(17,-13,"Người Gác Băng",islandIndex);addNPC(-23,-16,"Thợ Săn Tuyết",islandIndex);}
+ if(islandIndex===5){addNPC(-8,9,"Người Gác Mây",islandIndex);addNPC(18,-12,"Thợ Săn Trên Mây",islandIndex);addNPC(-25,16,"Người Giữ Cầu Mây",islandIndex);}
+ if(islandIndex===6){addNPC(-8,9,"Người Gác Núi Lửa",islandIndex);addNPC(18,-12,"Thợ Rèn Dung Nham",islandIndex);addNPC(-25,16,"Thợ Mỏ Dung Nham",islandIndex);}
+ if(islandIndex===7){addNPC(-8,9,"Nhà Thám Hiểm Bí Ẩn",islandIndex);addNPC(18,-12,"Người Giữ Kho Báu",islandIndex);addNPC(-25,16,"Người Canh Phế Tích",islandIndex);}
  // Cầu cảng và cửa hàng thuyền ở bờ biển phía nam
  const dock=new THREE.Group();dock.position.set(0,-.05,49);dock.rotation.x=-.025;
  for(let i=0;i<7;i++)box(dock,2.2,.28,2.2,mats.wood,0,0,i*1.7);
