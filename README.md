@@ -21,7 +21,7 @@ Trên Render Web Service, đặt biến môi trường `DATABASE_URL` bằng Neo
 - 9 trái có thể sở hữu: Lửa, Nước, Cây, Đất, Nhựa, Buddha, Ánh Sáng, T-Rex, Rồng. 8 trái đầu theo bảng tỉ lệ quay đã chốt; T-Rex mua trong shop. Giá mua giữ theo bảng người chơi cung cấp. Quân Bịp quay trái (giá quay mặc định 500 Beli).
 - Trái Nhựa tăng sát thương khi mục tiêu còn ít máu. Trái Nước và Cây hồi 1 HP/giây khi lặn; trái khác mất 5 HP/giây. Giữ Ctrl khi đi thuyền để lặn.
 - Z/X/C/V/F dùng kỹ năng trái; mốc mặc định Z 1, X 10, C 30, V 50, F 100 thông thạo. F=100 là mốc bổ sung vì yêu cầu ban đầu chưa nêu mốc F.
-- Level người chơi thường tối đa 100; Admin không giới hạn. Mỗi lần lên cấp nhận 3 điểm chỉ số: Cận chiến, Phòng thủ, Kiếm, Trái ác quỷ. Không có chỉ số tốc độ. HP/Energy tự hồi; Phòng thủ tăng HP, Cận chiến tăng Energy.
+- Level người chơi thường tối đa 50; Admin không giới hạn. Mỗi lần lên cấp nhận 3 điểm chỉ số: Cận chiến, Phòng thủ, Kiếm, Trái ác quỷ. Không có chỉ số tốc độ. HP/Energy tự hồi; Phòng thủ tăng HP, Cận chiến tăng Energy.
 - Real Madrid bán Nhảy cao (1.000), Vũ trang (3.000), Dịch chuyển dùng một lần (6.000). Thợ Rèn bán kiếm; giá kiếm trong shop hiện là giá mặc định tạm thời vì danh sách yêu cầu chưa chốt giá.
 - PvP bật/tắt, gây sát thương người chơi gần đó khi cả hai cùng bật. Có thanh HP đối thủ.
 - Chat toàn máy chủ. Voice chat dùng WebRTC peer-to-peer, có bật/tắt micro, loa và tắt tiếng từng người. Trình duyệt cần quyền microphone và HTTPS/localhost; chỉ có STUN server nên một số mạng NAT nghiêm ngặt có thể không kết nối được nếu thiếu TURN.
@@ -79,16 +79,12 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 - Tự lưu và khôi phục cấp độ (người chơi thường tối đa LV 100), EXP, máu hiện tại và năng lượng hiện tại.
 - Máu/năng lượng được giới hạn theo chỉ số tối đa của nhân vật.
 
-\n## Lệnh Admin bổ sung trong bản này
-- `/e trái tên_trái`: nhận trái theo tên.
-- `/e roll`: quay ngẫu nhiên trái theo bảng tỉ lệ.
-- `/e mua kiếm tên_kiếm`: cấp kiếm theo tên.
-- `/e chữ nội_dung`: gửi thông báo toàn máy chủ.
-- `/e chỉ số 3000000`: đặt cả 4 chỉ số thành cùng giá trị.
-- `/e ban tên 3000 giờ`: hỗ trợ thời gian ban theo phút, giờ, ngày, hoặc vĩnh viễn.
 
-## Bản nâng cấp địa hình đảo và nhà/NPC
-- 8 đảo có địa hình/công trình nhận diện riêng: cối xay gió và đồi cỏ (Tân Thủ), cổng thành và quảng trường cảng (Kho Báu), tháp bánh kem/cây kẹo (Bánh Ngọt), núi trung tâm/thác nước/hang (Rồng), hồ băng và núi băng (Băng), các đảo nổi/cầu mây/tháp trời (Trên Mây), miệng núi lửa/dòng dung nham/đá đen (Núi Lửa), tường thành cổ/đền và hang bí ẩn (Bí Ẩn).
-- Nhà có chi tiết mặt tiền theo chủ đề từng đảo; mỗi đảo có nội thất theo bảng màu và vật trang trí riêng.
-- Cửa nhà ở từng căn đều có thể tương tác E để vào; nhấn E gần cửa bên trong để đi ra.
-- NPC nhiệm vụ và NPC phụ được giữ theo từng đảo, có mô hình 3D, tên nổi và chuyển động nhẹ.
+## Cập nhật bản đồ 8 đảo – 28/12/2026
+
+- Cập nhật dải cấp độ theo yêu cầu mới: Tân Thủ 1–12, Kho Báu 13–25, Bánh Ngọt 26–37, Rồng 38–50, Băng 51–62, Trên Mây 63–75, Núi Lửa 76–87, Bí Ẩn 88–100.
+- Từng đảo được dựng địa hình và điểm nhận diện riêng: làng/cối xay gió, thành phố/cổng thành, nhà bánh/cây kẹo, núi/thác/hang, hồ và núi băng, đảo nổi/cầu/lâu đài, núi lửa/sông dung nham, rừng tối/tường đá/phế tích/hang.
+- Bổ sung Ông Bán Kiếm trên đảo Kho Báu; giữ các NPC và nhiệm vụ riêng theo đảo.
+- Thuyền có thể rời bờ biển để chuyển sang đảo tiếp theo; khi cập bến, bản đồ đảo tương ứng được dựng đầy đủ để người chơi đi bộ khám phá.
+
+Ghi chú kiểm thử: đã kiểm tra cú pháp JavaScript và cấu trúc ZIP. Chưa thực hiện kiểm thử trình duyệt nhiều người chơi hoặc triển khai Render trong phiên cập nhật này.
