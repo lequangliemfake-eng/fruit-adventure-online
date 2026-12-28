@@ -10,7 +10,7 @@ document.querySelectorAll("[data-device]").forEach(btn=>btn.addEventListener("cl
 import * as THREE from "three";
 const $=id=>document.getElementById(id);
 let mode="login",player=null,socket=null,sessionToken=null,level=1,beli=0,fruit=null,codes=[],exp=0,expBoostUntil=0,kills=0,hp=100,energy=100,maxEnergy=100,maxHP=100,island="beginner",fruitMastery=0,fruitInventory=[],stats={"Cận chiến":0,"Phòng thủ":0,"Kiếm":0,"Trái ác quỷ":0},statPoints=0,raceUnlocks=[],fightingStyle="Võ Combat",race="Người",sword=null,abilities={},quests={},pvpEnabled=false;
-let hasBoat=false,sailing=false,flyEnabled=false,fruitFlight=false,boatGroup=null,boatShopPosition=new THREE.Vector3(0,0,29),interiorMode=false,interiorGroup=null,houseDoorPosition=new THREE.Vector3(-13,0,-6.8);
+let hasBoat=false,sailing=false,flyEnabled=false,fruitFlight=false,boatGroup=null,boatShopPosition=new THREE.Vector3(0,0,29),interiorMode=false,interiorGroup=null,houseDoorPosition=new THREE.Vector3(-13,0,-6.8),houseDoors=[];
 let jumpVelocity=0,grounded=true,spaceTaps=[],dashTime=0,dashCooldown=0,dashVector=new THREE.Vector3(),walkPhase=0,dashCharges=0,underwaterTimer=0,wasInWater=false;
 let characterSkin={skin:"#e8ad83",hair:"#302019",shirt:"#175b9a",pants:"#182c4c",hairStyle:"spiky",faceStyle:"normal"};let npcObjects=[];
 let scene,camera,renderer,clock,hero,heroParts=[],worldGroup,enemyObjects=[],otherPlayers=new Map(),keys={},yaw=0,pitch=.25,dragging=false,lastX=0,lastY=0,attackTimer=0,moveTimer=0,enemyAttackCooldown=0;let voiceEnabled=false,speakerEnabled=true,localVoiceStream=null,voicePeers=new Map(),mutedVoiceUsers=new Set();
@@ -90,10 +90,56 @@ function buildHouseInterior(){
  if(islandIndex===7){for(let i=0;i<4;i++)box(interiorGroup,.45,.45,.45,mat(['#a58ad4','#6c5a9c','#c5b4ed','#554477'][i]),-1.8+i*1.2,1.1,-4.2);box(interiorGroup,1.8,1.2,.3,mat('#3d3157'),0,1.2,-4.55)}
 }
 
+function buildIslandLandmarks(parent,index){
+ // Mỗi đảo có địa hình và công trình nhận diện riêng, không chỉ đổi màu mặt đất.
+ const addCone=(x,y,z,r,h,color,segments=7)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,segments),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+ const addRock=(x,y,z,sx,sy,sz,color)=>{const m=sphere(parent,1,mat(color),x,y,z,sx,sy,sz);m.rotation.y=(x-z)*.07;return m};
+ const addPath=(x,z,length,width,color,rotation=0)=>{const m=box(parent,width,.12,length,mat(color),x,-.05,z);m.rotation.y=rotation;return m};
+ if(index===0){ // Tân Thủ: đồi cỏ, cối xay gió và đường đất
+  addCone(-28,5,-20,13,10,'#3f9b5c',8);addCone(28,3,-26,10,6,'#4ca866',8);
+  addPath(0,12,48,3,'#c8a873',-.25);addPath(-15,0,26,2.5,'#c8a873',.8);
+  for(const [x,z] of [[-28,-20],[28,-26]]){box(parent,.7,8,.7,mat('#76502e'),x,3.8,z);const hub=sphere(parent,.7,mat('#d8c18c'),x,7.5,z);for(let a=0;a<4;a++){const blade=box(parent,.35,5,.22,mat('#eee4c8'),x,7.5,z);blade.rotation.z=a*Math.PI/2;}}
+ }else if(index===1){ // Kho Báu: thành phố cảng, cổng thành và quảng trường
+  for(const x of [-25,25]){box(parent,5,12,5,mat('#b58b55'),x,5,-27);addCone(x,12,-27,4,4,'#745033',4)}
+  box(parent,34,2,3,mat('#8b633b'),0,10,-27);box(parent,7,9,1.4,mat('#62452c'),0,4.5,-27);
+  const plaza=new THREE.Mesh(new THREE.CylinderGeometry(12,12,.25,8),mat('#d5b77c'));plaza.position.set(0,-.05,-3);parent.add(plaza);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;box(parent,5,7,5,mat(i%2?'#c99d61':'#a77b49'),Math.cos(a)*29,3,Math.sin(a)*24);}
+ }else if(index===2){ // Bánh Ngọt: tháp bánh kem, kẹo khổng lồ, cây kẹo
+  for(const [x,z,r,h,c] of [[-24,-20,9,12,'#f5b5d2'],[22,-24,7,9,'#ffe3a0'],[0,25,10,13,'#f6a4c4']]){const cake=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat(c));cake.position.set(x,h/2-0.2,z);parent.add(cake);const icing=new THREE.Mesh(new THREE.CylinderGeometry(r*1.04,r*1.04,1.1,24),mat('#fff0f5'));icing.position.set(x,h-.1,z);parent.add(icing);addCone(x,h+1.5,z,r*.45,3,'#ff7eb6',12)}
+  for(const [x,z] of [[-38,8],[36,5],[-38,-35],[36,-38]]){box(parent,.65,4,.65,mat('#e5a2b9'),x,1.8,z);for(let j=0;j<3;j++)sphere(parent,2,mat(['#ff7ab5','#ffe17a','#9edcff'][j]),x+(j-1)*1.1,4.4,z,.8,.9,.8)}
+ }else if(index===3){ // Rồng: núi trung tâm, hang và thác nước
+  addCone(0,12,-18,22,27,'#70483a',9);addCone(-10,7,-16,12,17,'#a85c42',8);addRock(0,2,-42,8,5,6,'#463b35');
+  const waterfall=box(parent,2.8,14,.35,mat('#58c9e8'),-12,6,-5);waterfall.material.transparent=true;waterfall.material.opacity=.8;
+  box(parent,10,1.3,7,mat('#537c52'),-12,12,-5);addPath(7,-1,36,2.4,'#b98a61',-.55);
+  addRock(-35,1,-5,5,3,4,'#57453d');addRock(-35,2,-8,3,2,2,'#171b20');
+ }else if(index===4){ // Băng: hồ đóng băng, vách băng và làng tuyết
+  const lake=new THREE.Mesh(new THREE.CylinderGeometry(18,18,.18,48),mat('#b9f2ff',.25));lake.position.set(0,-.03,-12);parent.add(lake);
+  for(const [x,z,h] of [[-30,-25,18],[-17,-34,13],[22,-30,21],[34,-15,14],[-35,5,12]])addCone(x,h/2-0.1,z,7,h,'#d9f8ff',5);
+  for(const x of [-25,-8,12,29]){const igloo=sphere(parent,5,mat('#e8fbff'),x,2,-3+(x%3)*3,1,0.7,1);box(parent,2.2,2,.25,mat('#4d9db4'),x,1.1,1+(x%3)*3)}
+ }else if(index===5){ // Trên Mây: đảo lơ lửng, cầu nối và tháp trời
+  for(const [x,z,r,y] of [[-30,-20,13,5],[28,-24,12,8],[-20,27,10,6],[30,24,9,10]]){const floater=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.45,5,7),mat('#8299b8'));floater.position.set(x,y-3,z);parent.add(floater);const top=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1.3,9),mat('#e8f3ff'));top.position.set(x,y,z);parent.add(top);}
+  for(const [x,z] of [[-30,-20],[28,-24],[-20,27],[30,24]]){addCone(x,5,z,4,10,'#9eacd1',6);}
+  const bridge=box(parent,42,.5,3,mat('#c5d7ee'),0,4,-20);bridge.rotation.y=.15;
+  for(let i=0;i<5;i++)sphere(parent,4,mat('#ffffff'),-45+i*22,18+(i%2)*2,-45,.9,.4,.8);
+ }else if(index===6){ // Núi Lửa: miệng núi, đá đen và dòng dung nham
+  addCone(0,15,-18,24,32,'#352d30',9);const crater=new THREE.Mesh(new THREE.CylinderGeometry(7,10,1.2,16),mat('#ff572b'));crater.position.set(0,29,-18);parent.add(crater);
+  for(const [x,z,rot] of [[-14,5,.35],[12,8,-.5],[-8,-2,.8]]){const lava=box(parent,2.5,.18,28,mat('#ff4a1f'),x,.05,z);lava.rotation.y=rot;}
+  for(let i=0;i<12;i++){const x=Math.sin(i*2.1)*48,z=Math.cos(i*1.7)*43;addRock(x,.3,z,2.2,1.4,2,'#29272b')}
+  addRock(-30,1,-25,8,5,7,'#29272b');addRock(31,1,20,7,4,6,'#29272b');
+ }else{ // Bí Ẩn: rừng tối, tường đá cổ, đền và cửa hang
+  const wall=mat('#50445f');for(let i=0;i<16;i++){const a=i*Math.PI/8,x=Math.cos(a)*39,z=Math.sin(a)*39;box(parent,5,7,1.5,wall,x,3,z).rotation.y=-a;}
+  for(const [x,z] of [[-22,-20],[22,-20],[-22,20],[22,20]]){box(parent,3,11,3,mat('#716184'),x,5,z);addCone(x,12,z,3,3,'#41364f',4)}
+  box(parent,15,1,8,mat('#41364f'),0,.3,-25);box(parent,3,8,1,mat('#30283d'),-6,4,-25);box(parent,3,8,1,mat('#30283d'),6,4,-25);
+  addRock(0,1,25,8,4,5,'#30283d');addRock(3,2,24,4,3,4,'#1d1928');
+ }
+}
+
+function addConeToHouse(parent,x,y,z,r,h,color){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),mat(color));m.position.set(x,y,z);parent.add(m);return m}
+
 function buildIsland(){
  if(worldGroup)scene.remove(worldGroup);npcObjects.forEach(n=>{scene.remove(n);n.userData.label?.remove()});npcObjects=[];worldGroup=new THREE.Group();scene.add(worldGroup);
  const islandData=islands[islandIndex]||islands[0];
- buildHouseInterior();houseDoorPosition.set(-22,0,-12.2);
+ buildHouseInterior();houseDoorPosition.set(-22,0,-12.2);houseDoors=[];
  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),mats.water);ocean.rotation.x=-Math.PI/2;ocean.position.y=-2.45;worldGroup.add(ocean);
  // Những đảo xa hiện trên đường chân trời để người chơi nhìn thấy quần đảo xung quanh.
  const farIslands=[[-145,-95,13,"#d9bd79"],[155,-125,17,"#8bcbdc"],[-185,75,15,"#a85c42"],[115,185,19,"#c4d6e9"],[225,35,12,"#65558c"],[-65,220,16,"#e6a6c7"]];
@@ -101,16 +147,26 @@ function buildIsland(){
  const groundMat=mat(islandData.color);
  const ground=new THREE.Mesh(new THREE.CylinderGeometry(58,64,2.5,96),groundMat);ground.position.y=-1.3;ground.receiveShadow=true;worldGroup.add(ground);
  const shore=new THREE.Mesh(new THREE.CylinderGeometry(64,70,2,96),mats.water);shore.position.y=-2.35;worldGroup.add(shore);
+ buildIslandLandmarks(worldGroup,islandIndex);
  // sandy paths and a small village
  const path=new THREE.Mesh(new THREE.CylinderGeometry(8,8,.16,40),mat(island==="beginner"?"#c9b17a":"#9e8857"));path.scale.set(1,.1,1);path.position.set(0,-.22,-1);worldGroup.add(path);
- for(let i=0;i<18;i++){const a=i*Math.PI*2/18;const x=Math.cos(a)* (islandIndex%2?47:45),z=Math.sin(a)*(islandIndex%2?47:45);makeTree(x,z,islandIndex===2||islandIndex===3)}
+ for(let i=0;i<18;i++){const a=i*Math.PI*2/18;const radius= islandIndex===5?52:(islandIndex===6?49: islandIndex===4?46:45);const x=Math.cos(a)*radius,z=Math.sin(a)*radius;if(islandIndex===4||islandIndex===6||islandIndex===7){const rock=sphere(worldGroup,1,mat(islandIndex===4?"#dffaff":islandIndex===6?"#343034":"#40364e"),x,.4,z,1.8,1.2,1.5);rock.rotation.y=a}else makeTree(x,z,islandIndex===2||islandIndex===3||islandIndex===5)}
  const housePalettes=[["#b8794a","#a74737","#4a2c1b"],["#b98a50","#75502f","#392719"],["#e6a6c7","#b65e91","#63304f"],["#a85c42","#542b26","#301a18"],["#8bcbdc","#4c829b","#244a60"],["#c4d6e9","#7898c2","#344a70"],["#a94b35","#5b2520","#2d1715"],["#8b78ad","#51416f","#2d2440"]];
  const [wallColor,roofColor,doorColor]=housePalettes[islandIndex]||housePalettes[0];
  for(let i=0;i<8;i++){const x=-22+(i%4)*14,z=-15-Math.floor(i/4)*13;const hut=new THREE.Group();hut.position.set(x,0,z);
   box(hut,6,.28,5.5,mat(wallColor),0,.05,0);box(hut,6,3.3,.32,mat(wallColor),0,1.7,-2.6);box(hut,.32,3.3,5.5,mat(wallColor),-2.85,1.7,0);box(hut,.32,3.3,5.5,mat(wallColor),2.85,1.7,0);box(hut,2,3.3,.32,mat(wallColor),-2,1.7,2.6);box(hut,2,3.3,.32,mat(wallColor),2,1.7,2.6);
   box(hut,1.35,2.35,.14,mat(doorColor),0,1.2,2.78);const roof=new THREE.Mesh(new THREE.ConeGeometry(4.8,2.7,4),mat(roofColor));roof.position.set(0,4.25,0);roof.rotation.y=Math.PI/4;hut.add(roof);
   for(const wx of [-1.9,1.9]){box(hut,.9,.85,.12,mat("#8bd8ed"),wx,2.05,2.79);box(hut,1,.12,.16,mats.wood,wx,2.05,2.86);box(hut,.12,.9,.16,mats.wood,wx,2.05,2.86)}
-  if(i%3===0)box(hut,.55,1.5,.55,mat(doorColor),2.3,4.3,-1.2);worldGroup.add(hut)}
+  if(i%3===0)box(hut,.55,1.5,.55,mat(doorColor),2.3,4.3,-1.2);
+  // Mặt tiền từng căn có biển hiệu/chi tiết riêng theo kiến trúc đảo.
+  if(islandIndex===1){box(hut,2.1,.22,.18,mat('#f3d06b'),0,3.25,2.83);box(hut,.22,.8,.18,mat('#f3d06b'),-.9,2.8,2.83);box(hut,.22,.8,.18,mat('#f3d06b'),.9,2.8,2.83)}
+  if(islandIndex===2){const icing=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),mat('#fff0f5'));icing.scale.set(1.2,.28,.35);icing.position.set(0,3.55,2.85);hut.add(icing)}
+  if(islandIndex===3){addConeToHouse(hut,0,3.9,-2.5,1.3,2,'#5b2d29')}
+  if(islandIndex===4){const cap=new THREE.Mesh(new THREE.ConeGeometry(3.8,2.3,4),mat('#dffaff'));cap.position.set(0,4.1,0);cap.rotation.y=Math.PI/4;hut.add(cap)}
+  if(islandIndex===5){box(hut,.35,1.2,.35,mat('#9eb5df'),-2.2,4.2,-1.8);box(hut,.35,1.2,.35,mat('#9eb5df'),2.2,4.2,-1.8)}
+  if(islandIndex===6){const vent=new THREE.Mesh(new THREE.ConeGeometry(1.2,1.5,5),mat('#342a2b'));vent.position.set(0,5.1,0);hut.add(vent)}
+  if(islandIndex===7){for(const sx of [-2.5,2.5])box(hut,.35,4,.35,mat('#55476c'),sx,2,0)}
+  worldGroup.add(hut);houseDoors.push(new THREE.Vector3(x,0,z+3.35))}
  // treasure chest / quest giver landmark
  const cx=island==="beginner"?8:0,cz=island==="beginner"?5:-9;
  box(worldGroup,1.8,1.1,1.2,mats.wood,cx,.55,cz);box(worldGroup,1.85,.18,1.25,mats.gold,cx,1.18,cz);box(worldGroup,.18,.5,.18,mats.gold,cx,1.25,cz);
@@ -242,7 +298,7 @@ function npcDialog(name){
 }
 function interact(){
  if(interiorMode){interiorMode=false;if(interiorGroup)interiorGroup.visible=false;if(worldGroup)worldGroup.visible=true;npcObjects.forEach(n=>n.visible=true);enemyObjects.forEach(e=>e.visible=true);hero.position.set(houseDoorPosition.x,0,houseDoorPosition.z-1.2);toast("Bạn đã ra khỏi nhà!");return}
- if(Math.hypot(hero.position.x-houseDoorPosition.x,hero.position.z-houseDoorPosition.z)<5){interiorMode=true;if(worldGroup)worldGroup.visible=false;if(interiorGroup)interiorGroup.visible=true;npcObjects.forEach(n=>n.visible=false);enemyObjects.forEach(e=>e.visible=false);hero.position.set(0,0,1.5);hero.rotation.y=Math.PI;toast("Đã vào nhà! Nhấn E ở cửa để đi ra.");return}
+ const nearestDoor=houseDoors.map(d=>({d,dist:Math.hypot(hero.position.x-d.x,hero.position.z-d.z)})).sort((a,b)=>a.dist-b.dist)[0];if(nearestDoor&&nearestDoor.dist<4.8){houseDoorPosition.copy(nearestDoor.d);interiorMode=true;if(worldGroup)worldGroup.visible=false;if(interiorGroup)interiorGroup.visible=true;npcObjects.forEach(n=>n.visible=false);enemyObjects.forEach(e=>e.visible=false);hero.position.set(0,0,1.5);hero.rotation.y=Math.PI;toast("Đã vào nhà! Nhấn E ở cửa để đi ra.");return}
  if(fruitPickup&&hero.position.distanceTo(fruitPickup.position)<3){const found=fruitPickup.userData.name;fruit=found;if(!fruitInventory.includes(found))fruitInventory.push(found);scene.remove(fruitPickup);fruitPickup=null;toast(`Nhặt được trái ${found}!`);updateUI();save();setTimeout(()=>{if(scene&&!fruitPickup)spawnRandomFruit()},60000);return}
  const nearNpc=npcObjects.filter(n=>n.position.distanceTo(hero.position)<5.5).sort((a,b)=>a.position.distanceTo(hero.position)-b.position.distanceTo(hero.position))[0];
  if(nearNpc){npcDialog(nearNpc.userData.npcName);return}

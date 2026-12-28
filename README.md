@@ -86,3 +86,9 @@ AdminDZ được tự động giữ quyền Admin nếu tài khoản đã tồn 
 - `/e chữ nội_dung`: gửi thông báo toàn máy chủ.
 - `/e chỉ số 3000000`: đặt cả 4 chỉ số thành cùng giá trị.
 - `/e ban tên 3000 giờ`: hỗ trợ thời gian ban theo phút, giờ, ngày, hoặc vĩnh viễn.
+
+## Bản nâng cấp địa hình đảo và nhà/NPC
+- 8 đảo có địa hình/công trình nhận diện riêng: cối xay gió và đồi cỏ (Tân Thủ), cổng thành và quảng trường cảng (Kho Báu), tháp bánh kem/cây kẹo (Bánh Ngọt), núi trung tâm/thác nước/hang (Rồng), hồ băng và núi băng (Băng), các đảo nổi/cầu mây/tháp trời (Trên Mây), miệng núi lửa/dòng dung nham/đá đen (Núi Lửa), tường thành cổ/đền và hang bí ẩn (Bí Ẩn).
+- Nhà có chi tiết mặt tiền theo chủ đề từng đảo; mỗi đảo có nội thất theo bảng màu và vật trang trí riêng.
+- Cửa nhà ở từng căn đều có thể tương tác E để vào; nhấn E gần cửa bên trong để đi ra.
+- NPC nhiệm vụ và NPC phụ được giữ theo từng đảo, có mô hình 3D, tên nổi và chuyển động nhẹ.
