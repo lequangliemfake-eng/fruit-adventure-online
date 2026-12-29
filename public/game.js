@@ -246,8 +246,8 @@ function createCharacter(other=true,hasSwordOverride=false){
  box(g,.75,.16,.55,mats.gold,0,1.93,0);if(other?hasSwordOverride:(!!sword||!!player?.admin)){const blade=box(g,.13,1.55,.13,mats.glow,.82,1.35,.12);blade.rotation.z=-.5;box(g,.55,.14,.18,mats.gold,.82,.72,.12).rotation.z=-.5;}
  g.userData={body,leftLeg,rightLeg,leftArm,rightArm,eyeLeft,eyeRight};return g}
 function addNPC(x,z,name,idx,y=0){
- // Đưa NPC ra vành ngoài, tránh đường chính và cụm nhà; giữ nguyên vị trí đảo nổi.
- if(islandIndex!==5){const len=Math.hypot(x,z)||1;if(len<43){x=x/len*45;z=z/len*45}if(Math.abs(x)<12&&z>-38&&z<42){x=x<0?-45:45;z=Math.sign(z||1)*12}}
+ // Giữ NPC trong vùng có thể nhìn thấy trên đảo; không đẩy tất cả ra sát đường chân trời.
+ if(islandIndex!==5){const len=Math.hypot(x,z);if(len>32){x=x/len*32;z=z/len*32}}
  const g=createCharacter(true);g.scale.setScalar(.92);g.position.set(x,y,z);
  g.userData.npc=true;g.userData.baseX=x;g.userData.baseY=y;g.userData.baseZ=z;g.userData.phase=Math.random()*Math.PI*2;g.userData.npcName=name;
  const marker=new THREE.Mesh(new THREE.RingGeometry(.72,1.02,28),new THREE.MeshBasicMaterial({color:0xffd34e,side:THREE.DoubleSide}));marker.rotation.x=-Math.PI/2;marker.position.y=.035;g.add(marker);
